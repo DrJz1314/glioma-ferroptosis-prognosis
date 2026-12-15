@@ -5,14 +5,18 @@ dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
 # ---------- S2: WGCNA diagnostics ----------
 hub <- fread("results/tables/WGCNA_hub_genes.csv")
-modcols <- c(blue = "#2E86C1", brown = "#8B4513", turquoise = "#40B5AD", grey = "#7F8C8D")
-mk_scatter <- function(y, ylab, title, file, lab_n = 6) {
-  top <- hub[order(-abs(get(y)))][1:lab_n]
-  p <- ggplot(hub, aes(x = kME, y = get(y), colour = module)) +
+mod_lab <- c(blue = "Blue (ECM/angiogenic)", brown = "Brown (cell-cycle/mitosis)",
+             turquoise = "Turquoise (neuronal/synaptic)", grey = "Grey (unassigned)")
+hub[, module_lab := factor(mod_lab[module], levels = unname(mod_lab))]
+modcols <- c("Blue (ECM/angiogenic)" = "#2E86C1", "Brown (cell-cycle/mitosis)" = "#8B4513",
+             "Turquoise (neuronal/synaptic)" = "#40B5AD", "Grey (unassigned)" = "#7F8C8D")
+mk_scatter <- function(y, ylab, title, file, lab_n = 5) {
+  top <- hub[!grepl("///", gene)][order(-abs(get(y)))][1:lab_n]
+  p <- ggplot(hub, aes(x = kME, y = get(y), colour = module_lab)) +
     geom_hline(yintercept = 0, linetype = 2, colour = "grey55") +
     geom_point(size = 1.8, alpha = .75) +
     geom_text(data = top, aes(label = gene), size = 2.6, vjust = -0.9, colour = "grey15", show.legend = FALSE) +
-    scale_colour_manual(values = modcols, name = "Module") +
+    scale_colour_manual(values = modcols, name = "WGCNA module") +
     labs(x = "Module membership (kME)", y = ylab, title = title) +
     theme_bw(base_size = 11) + theme(panel.grid.minor = element_blank())
   pdf(file.path(OUT, file), width = 8, height = 6.2, useDingbats = FALSE)
@@ -23,12 +27,13 @@ mk_scatter("GS_ferroptosis", "Gene significance for ferroptosis score",
 mk_scatter("GS_grade", "Gene significance for WHO grade",
            "Hub genes: kME vs grade significance", "Supp_WGCNA_kME_GS_grade.pdf")
 
-hc <- hub[, .(hub_genes = .N), by = module]
-hc[, module := factor(module, levels = c("blue", "brown", "turquoise", "grey"))]
-p <- ggplot(hc, aes(x = module, y = hub_genes, fill = module)) +
+hc <- hub[, .(hub_genes = .N), by = module_lab]
+hc[, module_lab := factor(module_lab, levels = c("Blue (ECM/angiogenic)", "Brown (cell-cycle/mitosis)",
+      "Turquoise (neuronal/synaptic)"), labels = c("Blue\n(ECM/angiogenic)", "Brown\n(cell-cycle/mitosis)", "Turquoise\n(neuronal/synaptic)"))]
+p <- ggplot(hc, aes(x = module_lab, y = hub_genes, fill = module_lab)) +
   geom_col(width = .65, show.legend = FALSE) +
   geom_text(aes(label = hub_genes), vjust = -0.3, size = 3.5) +
-  scale_fill_manual(values = modcols) +
+  scale_fill_manual(values = c("Blue\n(ECM/angiogenic)" = "#2E86C1", "Brown\n(cell-cycle/mitosis)" = "#8B4513", "Turquoise\n(neuronal/synaptic)" = "#40B5AD")) +
   labs(x = "Module", y = "Number of hub genes", title = "Hub genes by WGCNA module") +
   theme_bw(base_size = 11)
 pdf(file.path(OUT, "Supp_WGCNA_hub_counts.pdf"), width = 6.2, height = 5, useDingbats = FALSE)
