@@ -5,8 +5,9 @@ titles <- c(
   S4 = "Figure S4. Prognostic model diagnostics, incremental value and pathway associations",
   S5 = "Figure S5. Extended external validation, clinical subgroup performance and molecular-subtype analyses",
   S6 = "Figure S6. Immune-score associations and cross-method deconvolution concordance",
-  S7 = "Figure S7. Single-cell ferroptosis landscape and cell-cell communication details",
-  S8 = "Figure S8. Drug-target enrichment and cell-line perturbation response details"
+  S7 = "Figure S7. Single-cell ferroptosis landscape in GSE84465 and GSE131928",
+  S8 = "Figure S8. Cell-cell communication landscape in GSE84465 (CellChat)",
+  S9 = "Figure S9. Drug-target enrichment and cell-line perturbation response details"
 )
 dir.create("results/figures_vector/titles", showWarnings = FALSE, recursive = TRUE)
 for (nm in names(titles)) {
