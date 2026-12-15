@@ -87,14 +87,29 @@ Rscript 24_cellchat_ferro_group.R && Rscript 24b_cellchat_ferro_posthoc.R
 Rscript 34_audit_signature_benchmark.R
 Rscript 35_audit_wgcna_circularity.R
 Rscript 36_audit_nested_cv.R
+
+# Vector figure assembly, WGCNA module labelling and supplementary tables
+Rscript 26_extra_vector_panels.R
+python3 27_compose_vector_figures.py
+Rscript 28_supp_panels.R
+python3 29_assemble_supp_figures.py
+Rscript 30_supp_vector_titles.R
+Rscript 32_build_excel.py
+Rscript 39_rebuild_workflow.R
+Rscript 40_replot_panels.R
+Rscript 41_wgcna_relabel.R
 ```
+
+## WGCNA module naming
+
+WGCNA assigns arbitrary colours to co-expression modules. In the manuscript, modules are labelled by their WGCNA colour plus a descriptive biological programme supported by GO-BP enrichment of module genes: **Blue (ECM/angiogenic)**, **Brown (cell-cycle/mitosis)**, **Turquoise (neuronal/synaptic)**, and **Grey (unassigned genes)**. The mapping and enrichment statistics are recorded in `WGCNA_module_annotation.csv` and `WGCNA_module_GO_BP.csv` (Supplementary Table S3), and the plotting scripts `40_replot_panels.R` / `41_wgcna_relabel.R` implement these labels.
 
 All random seeds are fixed to 2026. Intermediate and result files are written to `data/`, `results/tables/`, `results/figures/` and `results/logs/`.
 
 ## Main findings (brief)
 
 - 2,649 DEGs in GSE4290; 1,937 direction-consistent DEGs across GSE4290/GSE147352; 1,626 high-confidence DEGs across three cohorts.
-- WGCNA identified four modules; the blue module correlated with ferroptosis activity (rho = 0.79) and WHO grade (rho = 0.64).
+- WGCNA identified four modules, named by colour plus GO-BP biological programme: Blue (ECM/angiogenic), Brown (cell-cycle/mitosis), Turquoise (neuronal/synaptic) and Grey (unassigned); the Blue (ECM/angiogenic) module correlated with ferroptosis activity (rho = 0.79) and WHO grade (rho = 0.64).
 - Intersecting high-confidence DEGs, WGCNA hubs and FerrDb yielded 41 candidate genes; machine-learning stability selection yielded seven core genes (KIF20A, TIMP1, CAPG, HOTAIR, STEAP3, GALNT14, GLS2).
 - Backward AIC selection produced a six-gene Cox model (KIF20A, TIMP1, CAPG, GLS2, HOTAIR, GALNT14): training C-index 0.857; external C-index 0.752/0.715 (CGGA325/693), 0.548 (GSE13041), 0.627 (GSE83300).
 - The score remained independently associated with survival after adjustment for clinical and molecular covariates, though with attenuated effect size.
