@@ -1,5 +1,7 @@
 # 胶质瘤铁死亡课题 · 工作目录说明
 
+> 说明：本 README 为本地工作目录说明。在 GitHub 仓库（https://github.com/DrJz1314/glioma-ferroptosis-prognosis）中，所有脚本位于仓库根目录（等价于本地 `scripts/` 目录），不包含 `data/`、`results/` 与文档文件；审稿修订新增与更新的脚本见下方「2026-12-15 审稿修订交付摘要（v2）」。
+
 一句话：**这里是全部工作文件的家。所有操作都在这个文件夹里进行，不要挪动里面的东西。**
 
 - 配套文档：[Glioma中铁死亡分析方案.docx](./Glioma中铁死亡分析方案.docx)（做什么、为什么）／[Glioma中铁死亡分析执行手册.docx](./Glioma中铁死亡分析执行手册.docx)（怎么做，照着抄）
