@@ -1,4 +1,5 @@
-# 将补充面板矢量 PDF 拼成 Figure S1–S8（每张含矢量标题条 + A/B/C 面板），并合并为一份 PDF
+# 将补充面板矢量 PDF 拼成 Figure S1-S9（每张一个标题条 + A/B/C 面板），并合并为一份 PDF
+# 布局原则：保持面板原始长宽比与自然尺寸；整张图统一缩放系数（同图字号一致）；宽度固定 960 pt。
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter, PageObject, Transformation
 
@@ -7,124 +8,101 @@ OUT = Path("results/figures_supp_vector")
 OUT.mkdir(parents=True, exist_ok=True)
 
 W = 960.0
-M = 24.0
-G = 14.0
-NCOL = 6
-TITLE_H = 34.0
-LBL = 22.0
-ROW_GAP = 12.0
-colw = (W - 2 * M - (NCOL - 1) * G) / NCOL
+M = 18.0
+G = 12.0
+LBL = 20.0
+ROW_GAP = 10.0
+LABEL_SCALE = 0.60
 
 labels = {L: PdfReader(str(VEC / "labels" / f"label_{L}.pdf")).pages[0] for L in "ABCDEFGHIJK"}
 
 SUPPS = {
     "S1_QC_and_replication": ("S1", [
-        ([("QC_GSE4290_boxplot", 3), ("DEG_volcano_GSE147352", 3)], False),
-        ([("DEG_volcano_GSE50161", 3), ("robust_DEG_venn", 3)], False),
-        ([("DEG_logFC_GSE50161", 3)], True),
+        ["QC_GSE4290_boxplot"],
+        ["DEG_volcano_GSE147352", "DEG_volcano_GSE50161", "DEG_logFC_GSE50161"],
     ]),
     "S2_WGCNA_diagnostics": ("S2", [
-        ([("Supp_WGCNA_kME_GS_ferroptosis", 3), ("Supp_WGCNA_kME_GS_grade", 3)], False),
-        ([("Supp_WGCNA_hub_counts", 3)], True),
+        ["Supp_WGCNA_kME_GS_ferroptosis", "Supp_WGCNA_kME_GS_grade"],
+        ["Supp_WGCNA_hub_counts"],
     ]),
     "S3_ML_diagnostics": ("S3", [
-        ([("Supp_ML_univariate_forest", 3), ("Supp_ML_HR_vs_bootstrap", 3)], False),
-        ([("Supp_ML_algorithm_counts", 3)], True),
+        ["Supp_ML_univariate_forest", "Supp_ML_HR_vs_bootstrap", "Supp_ML_algorithm_counts"],
     ]),
     "S4_Model_and_pathways": ("S4", [
-        ([("Model_calibration_12m", 2), ("Model_calibration_36m", 2), ("Model_calibration_60m", 2)], False),
-        ([("Model_forest_train", 3), ("Benchmark_cindex", 3)], False),
-        ([("Pathway_risk_lollipop", 3), ("Pathway_risk_scatter", 3)], False),
+        ["Model_calibration_12m", "Model_calibration_36m", "Model_calibration_60m"],
+        ["Model_forest_train", "Benchmark_cindex"],
+        ["Pathway_risk_lollipop", "Pathway_risk_scatter"],
     ]),
     "S5_External_and_clinical": ("S5", [
-        ([("Val_KM_GSE13041", 3), ("Val_KM_GSE83300", 3)], False),
-        ([("Cal_ext_CGGA693", 3), ("DCA_ext", 3)], False),
-        ([("Cgga_risk_by_marker", 3), ("Tcga_risk_by_marker", 3)], False),
-        ([("Cgga_subgroup_forest", 3), ("Tcga_subgroup_forest", 3)], False),
-        ([("Tcga_molecular_forest", 3)], True),
+        ["Val_KM_GSE13041", "Val_KM_GSE83300"],
+        ["Cgga_risk_by_marker", "Tcga_risk_by_marker"],
+        ["Cgga_subgroup_forest", "Tcga_subgroup_forest"],
+        ["Tcga_molecular_forest", "DCA_ext"],
+        ["Cal_ext_CGGA693"],
     ]),
     "S6_Immune_details": ("S6", [
-        ([("Immune_cor", 3), ("Supp_MCP_CGGA693_boxes", 3)], False),
-        ([("Supp_immune_method_concordance", 3)], True),
+        ["Immune_cor", "Supp_MCP_CGGA693_boxes"],
+        ["Supp_immune_method_concordance"],
     ]),
-    "S7_SingleCell_communication": ("S7", [
-        ([("scRNA_UMAP_cluster", 3), ("scRNA_ferroptosis_umap", 3)], False),
-        ([("scRNA_ferroptosis_violin", 3), ("Neftel_celltype_tsne", 3)], False),
-        ([("Neftel_core_share", 3), ("Neftel_ferroptosis_by_celltype", 3)], False),
-        ([("cellchat_signaling_role_scatter", 3), ("cellchat_top3_bubble", 3)], False),
-        ([("cellchat_ferro_diff_network", 3), ("cellchat_ferro_net_heatmap", 3)], False),
-        ([("cellchat_ferro_rankNet", 3)], True),
+    "S7_SingleCell": ("S7", [
+        ["scRNA_UMAP_cluster", "scRNA_ferroptosis_umap", "scRNA_ferroptosis_violin"],
+        ["Neftel_celltype_tsne", "Neftel_core_share", "Neftel_ferroptosis_by_celltype"],
     ]),
-    "S8_Drug_target_and_perturbation": ("S8", [
-        ([("Perturb_RSL3_core", 3), ("Drug_target_enrichment_risk_up", 3)], False),
-        ([("Drug_target_enrichment_candidates", 3), ("Drug_target_risk_alignment", 3)], False),
+    "S8_CellChat": ("S8", [
+        ["cellchat_signaling_role_scatter", "cellchat_top3_bubble"],
+        ["cellchat_ferro_diff_network", "cellchat_ferro_net_heatmap"],
+        ["cellchat_ferro_rankNet"],
+    ]),
+    "S9_Drug_target_and_perturbation": ("S9", [
+        ["Perturb_RSL3_core", "Drug_target_enrichment_risk_up"],
+        ["Drug_target_enrichment_candidates", "Drug_target_risk_alignment"],
     ]),
 }
 
 def panel_page(key):
     return PdfReader(str(VEC / (key + ".pdf"))).pages[0]
 
-def place(base, page, x, y, w):
-    pw = float(page.mediabox.width); ph = float(page.mediabox.height)
-    s = w / pw
-    h = ph * s
-    t = Transformation().scale(s, s).translate(x, y)
-    base.merge_transformed_page(page, t, over=True)
-    return w, h
+def scale_size(p, s):
+    return s * float(p.mediabox.width), s * float(p.mediabox.height)
 
-def place_h(base, page, x, y, h):
-    # 按固定高度缩放（用于标题条）
-    pw = float(page.mediabox.width); ph = float(page.mediabox.height)
-    s = h / ph
-    w = pw * s
+def place(base, page, x, y, s):
+    w, h = scale_size(page, s)
     t = Transformation().scale(s, s).translate(x, y)
     base.merge_transformed_page(page, t, over=True)
     return w, h
 
 def compose(name, tag, rows):
-    row_info = []
-    letter_idx = 0
-    for items, center in rows:
-        total_span = sum(sp for _, sp in items)
-        content_w = total_span * colw + (total_span - len(items)) * G
-        x0 = (W - content_w) / 2 if (center and total_span < NCOL) else M
-        row = []
-        maxh = 0
-        x = x0
-        for key, sp in items:
-            w = sp * colw + (sp - 1) * G
-            p = panel_page(key)
-            pw = float(p.mediabox.width); ph = float(p.mediabox.height)
-            h = w * ph / pw
-            letter = chr(ord("A") + letter_idx)
-            letter_idx += 1
-            row.append((key, p, x, w, h, letter))
-            maxh = max(maxh, h)
-            x += w + G
-        row_info.append((row, maxh))
-    H = 2 * M + TITLE_H + sum(LBL + mh for _, mh in row_info) + ROW_GAP * (len(row_info) - 1) + 6
-    base = PageObject.create_blank_page(width=W, height=H)
-    # 标题条（矢量文字）
+    pages = [[(key, panel_page(key)) for key in row] for row in rows]
+    row_nat_w = [sum(float(p.mediabox.width) for _, p in row) + G * (len(row) - 1) for row in pages]
+    s = (W - 2 * M) / max(row_nat_w)
+    row_h = [max(float(p.mediabox.height) for _, p in row) * s for row in pages]
     title_page = PdfReader(str(VEC / "titles" / f"{tag}_title.pdf")).pages[0]
+    title_s = (W - 2 * M) / float(title_page.mediabox.width)
+    _, title_h = scale_size(title_page, title_s)
+    H = 2 * M + title_h + 4 + sum(LBL + h for h in row_h) + ROW_GAP * (len(rows) - 1) + 4
+    base = PageObject.create_blank_page(width=W, height=H)
     y_top = H - M
-    # 标题条缩放到内容宽度
-    tw, th = place_h(base, title_page, M, y_top - TITLE_H, TITLE_H)
-    # 标题条可能比 W 窄/宽，这里按高度缩放（宽度 13.33in = 960pt，比例刚好合适）
-    y_top -= TITLE_H + 4
-    for row, maxh in row_info:
+    place(base, title_page, M, y_top - title_h, title_s)
+    y_top -= title_h + 4
+    letter_idx = 0
+    for row, rh in zip(pages, row_h):
+        rw = sum(float(p.mediabox.width) for _, p in row) * s + G * (len(row) - 1)
+        x = (W - rw) / 2
         y_panel_top = y_top - LBL
-        y_panel_bottom = y_panel_top - maxh
-        for key, p, x, w, h, letter in row:
-            place(base, p, x, y_panel_top - h, w)
-            lp = labels[letter]
-            lw = 0.80 * float(lp.mediabox.width)
-            place(base, lp, x, y_top - lw - 1, lw)
-        y_top = y_panel_bottom - ROW_GAP
+        for key, p in row:
+            w, h = scale_size(p, s)
+            place(base, p, x, y_panel_top - h, s)
+            lp = labels[chr(ord("A") + letter_idx)]
+            lw, lh = scale_size(lp, LABEL_SCALE)
+            place(base, lp, x, y_top - lh, LABEL_SCALE)
+            letter_idx += 1
+            x += w + G
+        y_top = y_panel_top - rh - ROW_GAP
     wri = PdfWriter(); wri.add_page(base)
     out = OUT / f"Figure_{name}.pdf"
     with open(out, "wb") as f:
         wri.write(f)
-    print(f"saved {out}  ({W:.0f} x {H:.0f} pt)")
+    print(f"saved {out}  ({W:.0f} x {H:.0f} pt, scale={s:.3f}, ar={H/W:.2f})")
     return out
 
 def main():
@@ -134,7 +112,7 @@ def main():
     merged = PdfWriter()
     for f in files:
         merged.add_page(PdfReader(str(f)).pages[0])
-    outm = OUT / "Supplementary_Figures_S1-S8_vector.pdf"
+    outm = OUT / "Supplementary_Figures_S1-S9_vector.pdf"
     with open(outm, "wb") as fh:
         merged.write(fh)
     print(f"merged saved -> {outm} ({len(merged.pages)} pages)")
