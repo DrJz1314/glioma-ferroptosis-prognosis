@@ -87,26 +87,26 @@ p <- ggplot(fp, aes(x = HR, y = 变量, colour = 模型, shape = 模型)) +
 png("results/figures/Clinical_forest.png", width = 1500, height = 1000, res = 150)
 print(p); dev.off()
 
-# ---------- 分层 KM ----------
-km_plot <- function(sub, title, fname) {
-  if (nrow(sub) < 30) { say("跳过 ", title, "（样本太少）"); return(invisible()) }
-  # 亚组内用本亚组中位数分组：训练集切点对 GBM 不适用（几乎所有 GBM 都在切点之上）
-  sub$group <- factor(ifelse(sub$risk > median(sub$risk), "High", "Low"), levels = c("Low", "High"))
+# ---------- 亚组分析（连续风险评分，避免亚组内重新二分类） ----------
+# Reviewer #18: 不同亚组各自中位数切分不可比；改用同一连续评分（按训练集 SD 缩放），
+# 报告每亚组 C-index / HR per SD，并补充 interaction LRT。
+sd_train <- sd(d$risk, na.rm = TRUE)
+d$risk_sd <- d$risk / sd_train
+# 亚组 KM 图中不再使用亚组内中位数二分类；保留固定训练切点的分层图在 Clinical_KM_* 供探索，不作为主结论
+km_plot_fixed <- function(sub, title, fname) {
+  if (nrow(sub) < 30 || length(unique(sub$group)) < 2) { say("跳过 ", title, "（样本不足或固定切点后无两组）"); return(invisible()) }
   fit <- survfit(Surv(OS_mon, status) ~ group, data = sub)
   pk <- ggsurvplot(fit, data = sub, pval = TRUE, palette = c("#2E86C1", "#C0392B"),
                    legend.title = "Risk group", legend.labs = c("Low risk", "High risk"),
-                   title = paste0(title, " (n=", nrow(sub), ")"),
+                   title = paste0(title, " (n=", nrow(sub), ", fixed training cutoff)"),
                    xlab = "Time (months)", ylab = "Overall survival",
                    ggtheme = theme_bw(base_size = 11))
   png(fname, width = 1300, height = 1200, res = 150); print(pk); dev.off()
-  say(title, "：log-rank P = ",
-      format.pval(1 - pchisq(survdiff(Surv(OS_mon, status) ~ group, data = sub)$chisq, 1), digits = 2, eps = 1e-16))
 }
-km_plot(subset(d, cohort == "GBM"), "GBM subgroup", "results/figures/Clinical_KM_GBM.png")
-km_plot(subset(d, cohort == "LGG"), "LGG subgroup", "results/figures/Clinical_KM_LGG.png")
-for (g in c("II", "III", "IV")) km_plot(subset(d, grade == g), paste0("Grade ", g), paste0("results/figures/Clinical_KM_grade", g, ".png"))
+km_plot_fixed(subset(d, cohort == "GBM"), "GBM subgroup", "results/figures/Clinical_KM_GBM.png")
+km_plot_fixed(subset(d, cohort == "LGG"), "LGG subgroup", "results/figures/Clinical_KM_LGG.png")
+for (g in c("II", "III", "IV")) km_plot_fixed(subset(d, grade == g), paste0("Grade ", g), paste0("results/figures/Clinical_KM_grade", g, ".png"))
 
-# ---------- 亚组森林（risk 的 HR） ----------
 subs <- list("全部" = d, "GBM" = subset(d, cohort == "GBM"), "LGG" = subset(d, cohort == "LGG"),
              "II 级" = subset(d, grade == "II"), "III 级" = subset(d, grade == "III"),
              "IV 级" = subset(d, grade == "IV"), "≤50 岁" = subset(d, age <= 50),
@@ -115,13 +115,31 @@ subs <- list("全部" = d, "GBM" = subset(d, cohort == "GBM"), "LGG" = subset(d,
 sg <- do.call(rbind, lapply(names(subs), function(k) {
   s0 <- subs[[k]]
   if (nrow(s0) < 30 || sum(s0$status) < 10) return(NULL)
-  s0$g2 <- factor(ifelse(s0$risk > median(s0$risk), "High", "Low"), levels = c("Low", "High"))
-  s  <- summary(coxph(Surv(OS_mon, status) ~ g2, data = s0))
-  ci <- as.numeric(summary(coxph(Surv(OS_mon, status) ~ risk, data = s0))$concordance[1])
+  s  <- summary(coxph(Surv(OS_mon, status) ~ risk_sd, data = s0))
+  ci <- as.numeric(summary(coxph(Surv(OS_mon, status) ~ risk_sd, data = s0))$concordance[1])
   data.frame(亚组 = k, n = nrow(s0), events = sum(s0$status), cindex = ci,
              HR = s$conf.int[1, 1], lower = s$conf.int[1, 3],
-             upper = s$conf.int[1, 4], P = s$coefficients[1, 5], row.names = NULL)
+             upper = s$conf.int[1, 4], P = s$coefficients[1, 5],
+             scale = "per 1 SD of training risk score", row.names = NULL)
 }))
+
+# Interaction tests（LRT：无交互 vs 有交互 Cox 模型）
+interaction_one <- function(var_name, data) {
+  dd <- data[!is.na(data[[var_name]]), ]
+  f0 <- as.formula(paste("Surv(OS_mon, status) ~ risk_sd + factor(", var_name, ")"))
+  f1 <- as.formula(paste("Surv(OS_mon, status) ~ risk_sd * factor(", var_name, ")"))
+  m0 <- coxph(f0, data = dd); m1 <- coxph(f1, data = dd)
+  a <- anova(m0, m1)
+  data.frame(subgroup = var_name, n = nrow(dd), events = sum(dd$status),
+             df = a$Df[2], LRT_chisq = a$Chisq[2], P_interaction = a$`Pr(>|Chi|)`[2])
+}
+int_tests <- rbind(
+  interaction_one("grade", d),
+  interaction_one("age_grp", transform(d, age_grp = factor(ifelse(age > 50, ">50", "<=50"), levels = c("<=50", ">50")))),
+  interaction_one("sex_male", d),
+  interaction_one("cohort", d)
+)
+write.csv(int_tests, "results/tables/subgroup_interaction_tests.csv", row.names = FALSE)
 write.csv(sg, "results/tables/subgroup_HR.csv", row.names = FALSE)
 print(sg, digits = 3)
 sg$sub_en <- c("全部" = "All", "GBM" = "GBM", "LGG" = "LGG", "II 级" = "Grade II",
@@ -131,7 +149,7 @@ sg$sub_en <- factor(sg$sub_en, levels = rev(sg$sub_en))
 p2 <- ggplot(sg, aes(x = HR, y = sub_en)) + geom_point(size = 2.8, colour = "#C0392B") +
   geom_errorbarh(aes(xmin = lower, xmax = upper), height = 0.15, colour = "#C0392B") +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey40") +
-  scale_x_log10() + labs(x = "HR (High vs Low, 95% CI)", y = NULL, title = "Subgroup analysis") +
+  scale_x_log10() + labs(x = "HR per 1 SD risk score (95% CI)", y = NULL, title = "Subgroup analysis (continuous score)") +
   theme_bw(base_size = 11)
 png("results/figures/Clinical_subgroup_forest.png", width = 1400, height = 1100, res = 150)
 print(p2); dev.off()
@@ -140,5 +158,5 @@ say("")
 say("---- 验收 ----")
 say("1) 多因素里风险评分应仍显著（HR>1, P<0.05），否则'独立预后'站不住；")
 say("2) 分级与队列常常吞掉部分效应，若风险评分在多因素里变弱，说明它与分级共线，论文要老实写；")
-say("3) 亚组森林图应各亚组 HR 都 >1（方向一致）。")
+say("3) 亚组森林图按连续评分 HR per SD 报告；交互检验见 results/tables/subgroup_interaction_tests.csv。")
 say("下一步：Rscript scripts/14_immune.R")

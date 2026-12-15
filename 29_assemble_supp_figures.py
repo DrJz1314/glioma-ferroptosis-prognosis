@@ -34,11 +34,12 @@ SUPPS = {
         ["Pathway_risk_lollipop", "Pathway_risk_scatter"],
     ]),
     "S5_External_and_clinical": ("S5", [
-        ["Val_KM_GSE13041", "Val_KM_GSE83300"],
+        ["Val_KM_GSE13041", "Val_KM_GSE83300", "Val_KM_GSE16011"],
         ["Cgga_risk_by_marker", "Tcga_risk_by_marker"],
         ["Cgga_subgroup_forest", "Tcga_subgroup_forest"],
         ["Tcga_molecular_forest", "DCA_ext"],
         ["Cal_ext_CGGA693"],
+        ["Cal_ext_GSE16011"],
     ]),
     "S6_Immune_details": ("S6", [
         ["Immune_cor", "Supp_MCP_CGGA693_boxes"],

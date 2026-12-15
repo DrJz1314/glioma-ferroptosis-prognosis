@@ -36,8 +36,8 @@ FIGS = {
     ],
     "Fig4_Prognostic_model": [
         ["Model_risk_triple", "Model_KM_train"],
-        ["Model_ROC_train", "Model_nomogram"],
-        ["Model_calibration_36m", "PH_sensitivity"],
+        ["Model_ROC_train", "PH_sensitivity"],
+        ["Model_calibration_36m"],
     ],
     "Fig5_External_validation": [
         ["Val_forest", "Val_KM_CGGA325"],
@@ -52,8 +52,8 @@ FIGS = {
     ],
     "Fig7_SingleCell_Communication": [
         ["scRNA_UMAP_celltype", "scRNA_dotplot_core", "scRNA_malignant_core_vs_ferroptosis"],
-        ["Neftel_dotplot_core", "Neftel_malignant_core_vs_ferroptosis", "cellchat_pathway_infoflow"],
-        ["cellchat_ferro_pathway_diff"],
+        ["Neftel_dotplot_core", "Neftel_malignant_core_vs_ferroptosis", "scRNA_CNV_burden"],
+        ["cellchat_pathway_infoflow", "cellchat_ferro_pathway_diff"],
     ],
     "Fig8_Drug_Perturbation": [
         ["Drug_delta_bar", "Drug_high_sensitive"],

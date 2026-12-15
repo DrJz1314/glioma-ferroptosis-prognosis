@@ -79,7 +79,7 @@ grid.newpage()
 draw.triple.venn(
   area1 = length(deg_s), area2 = length(hub_s), area3 = length(ferr_s),
   n12 = n12, n13 = n13, n23 = n23, n123 = length(core),
-  category = c(paste0("Robust DEG\n(", length(deg_s), ")"),
+  category = c(paste0("High-confidence DEG\n(", length(deg_s), ")"),
                paste0("WGCNA hub\n(", length(hub_s), ")"),
                paste0("FerrDb\n(", length(ferr_s), ")")),
   fill = c("#2E86C1", "#C0392B", "#27AE60"), alpha = c(0.45, 0.45, 0.45),
