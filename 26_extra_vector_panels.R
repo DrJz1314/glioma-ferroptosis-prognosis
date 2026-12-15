@@ -11,47 +11,8 @@ set.seed(2026)
 OUT <- "results/figures_vector"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
-# ---------------- 1. Workflow diagram (vector) ----------------
-pdf(file.path(OUT, "Fig01A_workflow.pdf"), width = 16, height = 11.5, useDingbats = FALSE)
-grid.newpage()
-boxcol <- "#223A5E"; fillcol <- "#F3F7FC"
-draw_box <- function(x, y, w, h, title, body = NULL, tsize = 16, bsize = 11.5) {
-  grid.roundrect(x = unit(x, "npc"), y = unit(y, "npc"), width = unit(w, "npc"),
-                 height = unit(h, "npc"), r = unit(0.012, "npc"),
-                 gp = gpar(col = boxcol, fill = fillcol, lwd = 1.6))
-  grid.text(title, x = unit(x, "npc"), y = unit(y + h / 2 - 0.035, "npc"),
-            gp = gpar(col = boxcol, fontsize = tsize, fontface = "bold"))
-  if (!is.null(body)) {
-    grid.text(body, x = unit(x, "npc"), y = unit(y - 0.015, "npc"),
-              gp = gpar(col = "grey15", fontsize = bsize, lineheight = 1.2))
-  }
-}
-arrow_down <- function(x, y0, y1) {
-  grid.segments(x0 = unit(x, "npc"), y0 = unit(y0, "npc"), x1 = unit(x, "npc"), y1 = unit(y1, "npc"),
-                gp = gpar(col = boxcol, lwd = 1.8),
-                arrow = arrow(length = unit(0.10, "inches"), type = "closed"))
-}
-grid.text("Study workflow", x = unit(0.5, "npc"), y = unit(0.965, "npc"),
-          gp = gpar(fontsize = 21, fontface = "bold", col = boxcol))
-draw_box(0.5, 0.865, 0.90, 0.115, "1. Data acquisition and preprocessing",
-         "TCGA-LGG/GBM (n = 658)  ·  CGGA mRNAseq_325 / mRNAseq_693 (n = 220 / 401)  ·  GEO: GSE4290, GSE147352, GSE50161, GSE13041, GSE83300\nFerrDb v2 (564 ferroptosis genes)  ·  probe annotation, log2 transformation, QC, cross-platform symbol harmonisation")
-arrow_down(0.5, 0.8075, 0.7825)
-draw_box(0.5, 0.735, 0.90, 0.085, "2. Differential expression and cross-platform consensus",
-         "GSE4290: 2,649 DEGs (1,056 up / 1,593 down)  →  1,933 direction-consistent DEGs across GSE4290 + GSE147352  →  1,626 high-confidence DEGs")
-arrow_down(0.5, 0.6925, 0.6675)
-draw_box(0.5, 0.61, 0.90, 0.105, "3. Co-expression network and candidate prioritisation",
-         "WGCNA in 157 GSE4290 tumours: 4 modules, 221 hub genes (|kME| ≥ 0.8, |GS| ≥ 0.5); blue module–ferroptosis score r = 0.79\nHigh-confidence DEGs ∩ WGCNA hubs ∩ FerrDb = 41 candidate genes  →  LASSO-Cox / RSF / XGBoost / bootstrap  →  7 core genes, 6-gene Cox model")
-arrow_down(0.5, 0.5575, 0.5325)
-draw_box(0.5, 0.46, 0.90, 0.12, "4. Prognostic model, validation and clinical/molecular independence",
-         "Training (TCGA, n = 658): C-index 0.857, time-dependent AUC 0.899 / 0.936 / 0.873 (12 / 36 / 60 months)\nFour external cohorts: CGGA325 (0.752), CGGA693 (0.715), GSE13041 (0.548), GSE83300 (0.627)\nExternal calibration and decision curves  ·  multivariable Cox with age, grade and IDH / 1p/19q / MGMT  ·  proportional-hazards sensitivity analyses")
-arrow_down(0.5, 0.4, 0.375)
-draw_box(0.5, 0.305, 0.90, 0.12, "5. Single-cell, perturbation and translational characterisation",
-         "GSE84465 (4 GBM, 3,542 cells; 6 cell types) and GSE131928 (Neftel, 28 GBM, 7,930 cells): cell-of-origin and malignant-cell ferroptosis association\nGSE243848 (RSL3, 8 GSC lines), GSE273549 (technical replicate), GSE274090 (radioresistant U251MG / shIFI16)  ·  CellChat cell–cell communication")
-draw_box(0.30, 0.145, 0.28, 0.105, "Immune microenvironment",
-         "ssGSEA / MCP-counter / xCell\nImmune-checkpoint expression", tsize = 12.5, bsize = 10)
-draw_box(0.70, 0.145, 0.28, 0.105, "Drug sensitivity and targets",
-         "GDSC2 / oncoPredict (198 drugs)\nDGIdb / Enrichr target enrichment", tsize = 12.5, bsize = 10)
-dev.off()
+# ---------------- 1. Workflow diagram (vector, compact) ----------------
+source("scripts/39_rebuild_workflow.R")
 
 # ---------------- 2. LASSO-Cox panels ----------------
 expr <- readRDS("data/processed/TCGA_expr.rds")
