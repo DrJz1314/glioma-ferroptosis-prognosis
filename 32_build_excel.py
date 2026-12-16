@@ -12,7 +12,7 @@ OUT = ROOT / "Supplementary_Tables_S1-S24.xlsx"
 
 TABLES = [
     ("S1_QC_probe_annotation", "Table S1", "Data sources, sample composition, quality control and probe annotation metrics for each dataset",
-     ["GSE4290_probe2gene.csv"], "Data sources and figure provenance (Section A and B) and the GSE4290 probe-to-gene annotation table (Section C)."),
+     ["GSE4290_probe2gene.csv", "numbers_manifest.csv", "numbers_consistency_report.csv"], "Data sources and figure provenance (Sections A and B), GSE4290 probe-to-gene annotation (Section C), the canonical numbers manifest and its consistency-check report."),
     ("S2_Differential_expression", "Table S2", "Full differential expression results of GSE4290, GSE147352 and GSE50161",
      ["GSE4290_DEG.csv", "GSE4290_DEG_sig.csv", "GSE147352_DEG.csv", "GSE147352_DEG_LGGvsNormal.csv",
       "GSE147352_DEG_sig.csv", "GSE50161_DEG.csv", "GSE50161_replication_check.csv",
@@ -30,7 +30,7 @@ TABLES = [
      ["ml_bootstrap_freq.csv", "ml_votes.csv"], "Bootstrap selection frequencies (100 resamples) and three-algorithm vote matrix (LASSO, random survival forest, XGBoost; univariate Cox shown as screening only)."),
     ("S6_Clinical_independence", "Table S6", "Multivariable Cox model of clinical independence",
      ["clinical_independence.csv", "model_coefficients.csv", "model_frozen_parameters.csv", "subgroup_HR.csv", "subgroup_interaction_tests.csv",
-      "validation_groups.csv", "validation_summary.csv", "validation_normalization_sensitivity.csv", "immune_purity_xcell_sensitivity.csv", "model_cutoffs.csv", "validation_GSE16011_LGG.csv", "validation_GSE16011_by_grade.csv"], "Multivariable Cox models, subgroup HRs and interaction tests, validation groups/summary, strict-normalization sensitivity analyses and immune-purity sensitivity analyses."),
+      "validation_groups.csv", "validation_summary.csv", "validation_normalization_sensitivity.csv", "validation_GSE16011_zero_sensitivity.csv", "model_metrics.csv", "immune_purity_xcell_sensitivity.csv", "model_cutoffs.csv", "validation_GSE16011_LGG.csv", "validation_GSE16011_by_grade.csv"], "Multivariable Cox models, subgroup HRs and interaction tests, validation groups/summary, GSE16011 zero-time sensitivity, model metrics, strict-normalization sensitivity analyses and immune-purity sensitivity analyses."),
     ("S7_Single_cell_annotation", "Table S7", "Single-cell marker sets, cluster annotation and core-gene lineage shares (GSE84465)",
      ["scRNA_celltype_summary.csv", "scRNA_core_by_celltype.csv", "scRNA_core_share_by_celltype.csv",
       "scRNA_core_detection_by_celltype.csv", "scRNA_cnv_scores.csv", "scRNA_cnv_validation_summary.csv", "scRNA_cnv_by_celltype.csv", "scRNA_cnv_core_validation.csv", "scRNA_ferroptosis_noncore_sensitivity.csv"],
@@ -121,8 +121,8 @@ DATA_SOURCES = [
     ("GSE83300", "GSE83300", "GEO (GPL6480)", "Agilent microarray", "50 evaluable GBM (39 deaths)",
      "External validation", "Table 2; Figs. 5A, S5B", "Small sample size; OS in months from characteristics."),
     ("GSE16011", "GSE16011", "GEO (GPL8542)", "Affymetrix HG-U133 Plus 2.0 microarray",
-     "284 samples (276 gliomas and 8 normal)", "Back-up cohort (not used)",
-     "Not analysed", "OS not available in GEO metadata; excluded from main validation."),
+     "284 samples (276 gliomas and 8 normal); 271 with positive OS (238 deaths) in primary validation; 272/239 including 406 at 0.12 months", "External validation (five-gene score); GSE16011 LGG subgroup",
+     "Tables 2, S6, S9; Figs. 5A, S5C,K", "OS not in GEO metadata; extracted from Gravendeel 2009 supplementary table; 4 without survival time and 1 zero-time (406) excluded in primary analysis, zero-time sensitivity C-index 0.707."),
     ("FerrDb v2", "FerrDb v2", "http://www.zhounan.org/ferrdb/ (via current API)", "Curated gene set",
      "564 unique ferroptosis-related genes (264 driver, 238 suppressor, 9 marker, 110 unclassified)",
      "Ferroptosis gene set; activity score; intersection", "Tables S3, S4, S17; Figs. 2A, 3A, 7C, S7B, S7C",

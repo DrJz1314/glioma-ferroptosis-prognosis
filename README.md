@@ -2,6 +2,18 @@
 
 > 说明：本 README 为本地工作目录说明。在 GitHub 仓库（https://github.com/DrJz1314/glioma-ferroptosis-prognosis）中，所有脚本位于仓库根目录（等价于本地 `scripts/` 目录），不包含 `data/`、`results/` 与文档文件；审稿修订新增与更新的脚本见下方「2026-12-15 审稿修订交付摘要（v2）」。
 
+## 2026-12-16 当前唯一交付版本（投稿/审稿以这些文件为准）
+
+- 主稿：`论文完整投稿稿.docx`（含完整 Methods、Results、Discussion、Declarations、References、Figure legends、Tables 1–3、Supplementary legends）
+- 方法/结果草稿：`论文Methods与Results草稿.docx`
+- 引言/讨论草稿：`论文Introduction与Discussion草稿.docx`
+- 补充表：`Supplementary_Tables_S1-S24.xlsx`（122 个来源 CSV 全部映射，含 Contents）
+- 主图（矢量 PDF，8 张）：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` … `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-8_vector.pdf`
+- 补充图（矢量 PDF，9 张）：`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`
+- 数字唯一来源：`results/tables/numbers_manifest.csv`；一致性检查：`scripts/50_check_numbers_consistency.py` → `results/tables/numbers_consistency_report.csv`（当前 86/86 通过）
+- GSE16011 真实临床来源：`data/raw/GSE16011_supp_tables.pdf`（Gravendeel et al., Cancer Research 2009 补充表）；GEO 仅用于表达矩阵/平台信息
+- 第一份报告、第二版完整报告、旧版分析方案属于历史过程文件，部分早期统计值（如旧 bootstrap 校准值、旧四队列表）不代表当前投稿数字，请勿直接引用；一切以本清单和 `numbers_manifest.csv` 为准。
+
 一句话：**这里是全部工作文件的家。所有操作都在这个文件夹里进行，不要挪动里面的东西。**
 
 - 配套文档：[Glioma中铁死亡分析方案.docx](./Glioma中铁死亡分析方案.docx)（做什么、为什么）／[Glioma中铁死亡分析执行手册.docx](./Glioma中铁死亡分析执行手册.docx)（怎么做，照着抄）
@@ -10,8 +22,8 @@
 ## 2026-12-15 审稿修订交付摘要（v2）
 
 本轮按审稿意见补齐/更正：
-1. **三套外部队列严格按冻结系数验证**：CGGA325/693、GSE13041、GSE16011 用 5 基因模型；GSE83300 用 6 基因模型；训练集 bootstrap optimism 改为 1000 次（0.854，不再用旧 0.858）；nested CV 增加 5-fold×10 与 10-fold×10（0.848/0.850）。训练集去掉列线图（不可移植的固定切点），主图 Fig4 现为 A 风险三联/B KM/C ROC/D PH 敏感性/E 校准。
-2. **GSE16011 生存验证**：从 Johnston et al. 2016 补充表 PDF 解析生存，n=271（238 事件），C=0.709，HR/SD=1.54；加入主验证表与 Fig5A/S5C/S5K。
+1. **五套外部队列按冻结系数验证**：CGGA325/693、GSE13041、GSE16011 用 5 基因模型；GSE83300 用 6 基因模型；训练集 bootstrap optimism 改为 1000 次（0.854，替代旧值）；nested CV 增加 5-fold×10 与 10-fold×10（0.848/0.850）。训练集去掉列线图（不可移植的固定切点），主图 Fig4 现为 A 风险三联/B KM/C ROC/D PH 敏感性/E 校准。
+2. **GSE16011 生存验证**：从 Gravendeel et al. 2009 补充表 PDF 解析生存，n=271（238 事件），C=0.709，HR/SD=1.54；4 例无生存时间与 1 例 0 月随访（database number 406，GSM405378）在主分析排除；将该患者按 0.12 月保留的敏感性分析 n=272/239、C=0.707、HR/SD=1.55。加入主验证表与 Fig5A/S5C/S5K。
 3. **校准与绝对风险**：同时报告原始训练 H0 与队列重校准后的 O/E/斜率；12/36/60 月校准与 36 月 IPCW DCA 进入 Fig5G/S5I–K；原文警告绝对风险不可跨平台直接转移。
 4. **单细胞恶性注释验证**：inferCNV 的 CNV burden 支持 marker 注释（恶性 vs 非恶性 AUC 0.900，排除神经元）；加入 Fig7F 与 Table S7；HOTAIR 检出率仅 3.06%，正文用检出率/检出比例而非仅丰度份额。
 5. **免疫浸润敏感性**：ssGSEA 与肿瘤纯度/纯度估计相关（rho 0.33–0.43），校正/分层后风险效应仍显著；加入 purity sensitivity 表（Table S6）。
@@ -19,9 +31,11 @@
 7. **WGCNA 模块命名**：按 GO-BP 富集命名为 Blue (ECM/angiogenic)、Brown (cell-cycle/mitosis)、Turquoise (neuronal/synaptic)、Grey (unassigned)，仍保留颜色为 WGCNA 任意标识；图、表、正文、Excel 与之前版本同步。
 8. **所有箱线图/小提琴图统一 P 值标注**：* P<0.05, ** P<0.01, *** P<0.001, ns；检验方法见 Methods 图注（ssGSEA 为校正年龄/性别/分级线性模型，MCP/xCell 为 BH 校正 Wilcoxon，药敏 BH Wilcoxon，扰动 BH paired t）。
 9. **新增脚本**：`scripts/42_gse16011_survival.py`、`scripts/42b_prep_gse16011.R`、`scripts/43_bootstrap_optimism.R`、`scripts/43b_nested_cv_10fold.R`、`scripts/44_scRNA_cnv_annotation.R`、`scripts/45_immune_purity_sensitivity.R`、`scripts/46_cnv_panel_vector.R`；更新 `scripts/40_replot_panels.R`、`scripts/41_wgcna_relabel.R`、`scripts/27_compose_vector_figures.py`、`scripts/29_assemble_supp_figures.py`、`scripts/32_build_excel.py`。
-10. **交付文件**：`论文完整投稿稿.docx`（审稿修订版，含完整 Methods/Results/Figure legends/Table 1–3，五队列验证）、`论文Methods与Results草稿.docx`、`论文Introduction与Discussion草稿.docx`、`Supplementary_Tables_S1-S24.xlsx`（118 个 CSV 全部映射，含 Contents/说明）、`results/figures_main_vector/Main_Figures_1-8_vector.pdf`、`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`、图件 PNG 预览在 `results/figures_main/` 与 `results/figures/`。
+10. **交付文件**：`论文完整投稿稿.docx`（审稿修订版，含完整 Methods/Results/Figure legends/Table 1–3，五队列验证）、`论文Methods与Results草稿.docx`、`论文Introduction与Discussion草稿.docx`、`Supplementary_Tables_S1-S24.xlsx`（122 个 CSV 全部映射，含 Contents/说明；其中 S1 含 `numbers_manifest.csv` 与 `numbers_consistency_report.csv`）、`results/figures_main_vector/Main_Figures_1-8_vector.pdf`、`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`、图件 PNG 预览在 `results/figures_main/` 与 `results/figures/`。
 
-> 当前 GSE16011 解析细节：`scripts/42_gse16011_survival.py` 从 `data/raw/GSE16011_supp_tables.pdf` 提取；该 PDF 文本层有重复字（如 "5555"、"619619"）与 "Ͳ" 连字符，已用解析修复/别名表处理（55/619/285）；最终以脚本生成的 `results/tables/GSE16011_clinical_analysis.csv` 为准（271 例，238 事件）。论文中署为 Johnston et al., Cancer Research 2016 补充表。
+> 当前 GSE16011 解析细节：`scripts/42_gse16011_survival.py` 从 `data/raw/GSE16011_supp_tables.pdf` 提取；该 PDF 文本层有重复字（如 "5555"、"619619"）与 "Ͳ" 连字符，已用解析修复/别名表处理（55/619/285）；最终以脚本生成的 `results/tables/GSE16011_clinical_analysis.csv` 为准（271 例，238 事件）。论文中署为 Gravendeel et al., Cancer Research 2009 补充表。
+
+**2026-12-16 数字一致性审计（v2.1）**：以 `results/tables/numbers_manifest.csv`（180 行，记录 value/display/source_file/generated_by）为唯一数字来源；`scripts/50_check_numbers_consistency.py` 扫描三份 Word 文档、Excel 与 README 的必含/禁含字符串，结果存 `results/tables/numbers_consistency_report.csv` 与 `results/logs/numbers_consistency.log`。新增/更新：`scripts/43c_gse16011_zero_time.R`（GSE16011 0 月样本敏感性：271/238 C=0.709 → 272/239 C=0.707，HR/SD 1.55）、`scripts/48_export_model_metrics.R`（`model_metrics.csv`）、`scripts/49_build_numbers_manifest.py`。当前所有交付物已按上述结果重建。
 
 ## 怎么开始（每次开工都先做这三件事）
 
@@ -51,12 +65,12 @@
 | 13 | `scripts/10_ml_screen.R` | 四算法 + bootstrap 筛选核心基因 | 1 分钟 | ✅ 完成（41→7 个核心基因） |
 | 14 | `scripts/11_cox_model.R` | Cox 建模、KM、ROC、列线图、校准 | 10 秒 | ✅ 完成（C-index 0.857，AUC 0.90/0.94/0.87） |
 | 14b | `scripts/11b_ph_sensitivity.R` | PH 敏感性分析（分段 HR、时间依赖 HR、RMST、landmark、分层 Cox） | 10 秒 | ✅ 完成（早期强、60 月后不显著；RMST 显著） |
-| 15 | `scripts/12a_prep_validation.R` | 整理 4 个外部验证队列 | 30 秒 | ✅ 完成（CGGA325 220 / CGGA693 401 / GSE13041 190 / GSE83300 49） |
-| 16 | `scripts/12_validation.R` | 外部队列套模型验证 | 5 秒 | ✅ 完成（C-index 0.75 / 0.72 / 0.55 / 0.63） |
+| 15 | `scripts/12a_prep_validation.R` | 整理 5 个外部验证队列（含 GSE16011） | 30 秒 | ✅ 完成（CGGA325 222 / CGGA693 404 / GSE13041 191 / GSE83300 50 / GSE16011 271；0 月敏感性 272） |
+| 16 | `scripts/12_validation.R` | 外部队列套模型验证 | 5 秒 | ✅ 完成（C-index 0.753 / 0.717 / 0.548 / 0.628 / 0.709） |
 | 17 | `scripts/13_clinical_independence.R` | 临床独立性与亚组分析 | 10 秒 | ✅ 完成（多因素 HR 3.03，独立于年龄与分级） |
 | 18 | `scripts/14_immune.R` | 免疫浸润 + 免疫检查点 | 10 秒 | ✅ 完成（检查点显著升高，浸润差异小） |
 | 19 | `scripts/15_scRNA.R` | 单细胞定位 GSE84465 | 2 分钟 | ✅ 完成（3542 细胞，恶性 42.4%） |
-| 19b | `scripts/15b_scRNA_malignant.R` | 恶性细胞内部复核 | 30 秒 | ✅ 完成（rho=0.486） |
+| 19b | `scripts/15b_scRNA_malignant.R` | 恶性细胞内部复核 | 30 秒 | ✅ 完成（rho=0.486；排除核心基因后 0.445） |
 | 17c | `scripts/11c_cgga_molecular.R` | CGGA IDH/1p19q/MGMT 校正与分层 | 10 秒 | ✅ 完成（校正后 HR 2.61，仍独立） |
 | 17f | `scripts/18_pathway_risk.R` | Hallmark ssGSEA 与风险分相关（TCGA+CGGA_693） | 约 1 分钟 | ✅ 完成（45/50 通路方向一致） |
 | 17e | `scripts/11d_tcga_molecular.R` | TCGA IDH/1p19q 校正与分层（cBioPortal 亚型） | 10 秒 | ✅ 完成（校正后 HR 2.06，仍独立） |
@@ -116,7 +130,7 @@
 |---|---|---|---|
 | GSE4290 | 54613 探针 × 180 样本（GPL570） | 无（有组织学分级） | 差异表达 + WGCNA 主队列 |
 | GSE50161 | 21050 探针 × 130 样本（GPL570） | 无 | 差异表达复核（取 34 GBM vs 13 正常） |
-| GSE16011 | 17527 探针 × 284 样本（GPL8542） | **有**：从 Johnston et al. 2016 补充表 PDF 解析（271 例有生存时间，238 事件；GBM/LGG 混合） | 表达/分级验证 + 第 5 个外部生存验证队列（5 基因评分，C-index 0.709） |
+| GSE16011 | 17527 探针 × 284 样本（GPL8542） | **有**：从 Gravendeel et al. 2009 补充表 PDF 解析（271 例有生存时间，238 事件；4 例无生存时间、1 例 0 月随访 406；0 月按 0.12 月保留的敏感性分析 272/239，C-index 0.707；GBM/LGG 混合） | 表达/分级验证 + 第 5 个外部生存验证队列（5 基因评分，C-index 0.709） |
 | GSE13041 | 22283 探针 × **191** 样本（GPL96） | 有：tts(days) + vital status | 生存外部验证 |
 | GSE83300 | 41093 探针 × 50 样本（GPL6480） | 有：OS(months) + 事件 | 生存外部验证（GBM 亚组） |
 | TCGA GBM | 20530 基因 × 172 样本（Xena HiSeqV2） | 有：vital_status + days_to_death/followup | 训练集（与 LGG 合并） |
@@ -439,7 +453,7 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 ### 与方案的两处偏差（已决策，需在论文方法里说明）
 
 1. **GSE13041 只取 GPL96 子平台（191 例）**，而不是三个平台合计 267 例。原因：GPL96/570/8300 三个平台混合会引入批次效应；GPL96 是主队列且样本最多。已把 `scripts/01_download_geo.R` 改为“自动取样本数最多的子平台”。
-2. **GSE16011 在 GEO 里没有生存字段**，但原始论文 Johnston et al. 2016 的补充表中有 OS/生存状态。处理：从补充表 PDF 解析样本级生存（271 例有生存时间、238 事件进入外部验证），GSE16011 作为第 5 个外部验证队列（5 基因评分）；该处理已在 Methods 和 Limitation 中注明来源。
+2. **GSE16011 在 GEO 里没有生存字段**，但原始论文 Gravendeel et al. 2009 的补充表中有 OS/生存状态。处理：从补充表 PDF 解析样本级生存（271 例有生存时间、238 事件进入外部验证；4 例无生存时间与 1 例 0 月随访 406 主分析排除；0 月按 0.12 月保留的敏感性分析 272/239，C-index 0.707），GSE16011 作为第 5 个外部验证队列（5 基因评分）；该处理已在 Methods 和 Limitation 中注明来源。
 3. **GSE147352 用 limma（trended empirical Bayes）在 DESeq2-normalized counts 的 log2(x+1) 上做差异分析**，而非直接运行 DESeq2；原因是用户要求复现/统一流程且 GSE147352 提供的是归一化计数。方法里如实写明（脚本 `05_deg_rnaseq.R`）。
 
 
@@ -493,7 +507,7 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 
 ## 图表部署（主图 vs 补充，详见报告附录 C）
 
-当前版本（2026-12-15，投稿版）按 **8 个 Results 重组为 8 张矢量主图**：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` ～ `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-8_vector.pdf`；每张面板的独立矢量 PDF 在 `results/figures_vector/`（89 个面板 + labels），可直接在 Adobe Illustrator 中逐面板修改；PNG 预览在 `results/figures_main/`（8 张新预览 + 早期 11 张旧预览保留追溯）。拼版脚本 `scripts/27_compose_vector_figures.py`，矢量面板包装器 `scripts/26_vector_wrapper.R`，补充面板 `scripts/26_extra_vector_panels.R`。补充图编号已按 Results 逻辑重组为 9 张组图（Fig. S1–S9：S7 单细胞、S8 CellChat、S9 药靶与扰动）。资源统计：results/tables 118 个 CSV、results/figures 99 张 PNG。新增 `scripts/47_scRNA_noncore_sensitivity.R`：在 GSE84465 中排除 7 个核心基因后用 471 个 FerrDb 基因重算 FerroptosisNoncore 评分，恶性细胞 core score 与去核心评分的 Spearman rho=0.445（P=6.17e-74；含核心基因为 0.486），结果见 `results/tables/scRNA_ferroptosis_noncore_sensitivity.csv` 与 Table S7。**2026-12-15 排版修订（第二轮）**：不再强制 12 栏拉伸面板；每张图固定宽 960 pt，按面板自然尺寸统一缩放（同一张图内所有面板共用同一缩放系数，字号一致），行内居中、高度自适应。主图高度 760–1583 pt（宽高比 0.79–1.65），补充图高度 559–1367 pt（宽高比 0.58–1.42）；原 S7（11 面板）拆为 S7（单细胞 6 面板）/S8（CellChat 5 面板）并顺延为 S9。新增 `scripts/40_replot_panels.R`：WGCNA 模块按「颜色 + GO-BP 功能」写作 Blue (ECM/angiogenic) / Brown (cell-cycle/mitosis) / Turquoise (neuronal/synaptic) / Grey (unassigned)，并新增 `scripts/41_wgcna_relabel.R` 与 `results/tables/WGCNA_module_annotation.csv`、`WGCNA_module_GO_BP.csv` 记录命名依据；所有星号箱线图/小提琴图按「* P<0.05, ** P<0.01, *** P<0.001, ns」统一标注（检验与校正方法见 Methods/图注）。图号与面板顺序以《论文Methods与Results草稿》图注与《论文Introduction与Discussion草稿》3.4 节为准。
+当前版本（2026-12-15，投稿版）按 **8 个 Results 重组为 8 张矢量主图**：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` ～ `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-8_vector.pdf`；每张面板的独立矢量 PDF 在 `results/figures_vector/`（89 个面板 + labels），可直接在 Adobe Illustrator 中逐面板修改；PNG 预览在 `results/figures_main/`（8 张新预览 + 早期 11 张旧预览保留追溯）。拼版脚本 `scripts/27_compose_vector_figures.py`，矢量面板包装器 `scripts/26_vector_wrapper.R`，补充面板 `scripts/26_extra_vector_panels.R`。补充图编号已按 Results 逻辑重组为 9 张组图（Fig. S1–S9：S7 单细胞、S8 CellChat、S9 药靶与扰动）。资源统计：results/tables 122 个 CSV、results/figures 99 张 PNG。新增 `scripts/47_scRNA_noncore_sensitivity.R`：在 GSE84465 中排除 7 个核心基因后用 471 个 FerrDb 基因重算 FerroptosisNoncore 评分，恶性细胞 core score 与去核心评分的 Spearman rho=0.445（P=6.17e-74；含核心基因为 0.486），结果见 `results/tables/scRNA_ferroptosis_noncore_sensitivity.csv` 与 Table S7。**2026-12-15 排版修订（第二轮）**：不再强制 12 栏拉伸面板；每张图固定宽 960 pt，按面板自然尺寸统一缩放（同一张图内所有面板共用同一缩放系数，字号一致），行内居中、高度自适应。主图高度 760–1583 pt（宽高比 0.79–1.65），补充图高度 559–1367 pt（宽高比 0.58–1.42）；原 S7（11 面板）拆为 S7（单细胞 6 面板）/S8（CellChat 5 面板）并顺延为 S9。新增 `scripts/40_replot_panels.R`：WGCNA 模块按「颜色 + GO-BP 功能」写作 Blue (ECM/angiogenic) / Brown (cell-cycle/mitosis) / Turquoise (neuronal/synaptic) / Grey (unassigned)，并新增 `scripts/41_wgcna_relabel.R` 与 `results/tables/WGCNA_module_annotation.csv`、`WGCNA_module_GO_BP.csv` 记录命名依据；所有星号箱线图/小提琴图按「* P<0.05, ** P<0.01, *** P<0.001, ns」统一标注（检验与校正方法见 Methods/图注）。图号与面板顺序以《论文Methods与Results草稿》图注与《论文Introduction与Discussion草稿》3.4 节为准。
 
 **8 张主图与 Results 对应**：Fig1 发现队列与差异表达（流程/PCA/火山/top50/一致性/GO/KEGG）；Fig2 WGCNA；Fig3 候选与机器学习；Fig4 预后模型与 PH 敏感性；Fig5 外部验证/临床/分子独立性；Fig6 免疫微环境（ssGSEA/MCP-counter/xCell）；Fig7 单细胞定位与细胞通讯（GSE84465+Neftel+CellChat）；Fig8 药敏与扰动验证（oncoPredict+RSL3/放疗抵抗/IFI16 轴）。
 
@@ -515,7 +529,7 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 - 结构：`Contents` sheet（使用说明 + Table S1–S24 映射表）+ 24 个 Table sheet（`S1_…` ～ `S24_…`）
 - 正文主表：`论文Methods与Results草稿.docx` 第五节现给出 3 张已排序引用的三线主表（Table 1 六基因模型系数、Table 2 外部验证、Table 3 临床/分子校正独立性）；全文已引用 Table 1–3。
 - 补充表 S1 现含三块：A. 数据来源与样本构成（Data sources）、B. 主图/补充图溯源（Figure provenance）、C. GSE4290 探针注释；其余 S2–S21 不变；S22–S24 为三项审计结果（已发表签名 benchmark、WGCNA 循环性敏感性、nested CV）
-- 每个 sheet 内按来源 CSV 分段（灰色 `▍Source: 文件名 (n rows × k cols)` + 表头），整合了 `results/tables/` 下全部 **118 个 CSV**；未改动数字
+- 每个 sheet 内按来源 CSV 分段（灰色 `▍Source: 文件名 (n rows × k cols)` + 表头），整合了 `results/tables/` 下全部 **122 个 CSV**；未改动数字
 - 生成脚本：`scripts/32_build_excel.py`
 - Table S1–S24 标题与对应文件见 `Contents` sheet 的映射表
 
