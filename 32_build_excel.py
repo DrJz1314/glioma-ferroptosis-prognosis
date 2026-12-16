@@ -33,7 +33,7 @@ TABLES = [
       "validation_groups.csv", "validation_summary.csv", "validation_normalization_sensitivity.csv", "immune_purity_xcell_sensitivity.csv", "model_cutoffs.csv", "validation_GSE16011_LGG.csv", "validation_GSE16011_by_grade.csv"], "Multivariable Cox models, subgroup HRs and interaction tests, validation groups/summary, strict-normalization sensitivity analyses and immune-purity sensitivity analyses."),
     ("S7_Single_cell_annotation", "Table S7", "Single-cell marker sets, cluster annotation and core-gene lineage shares (GSE84465)",
      ["scRNA_celltype_summary.csv", "scRNA_core_by_celltype.csv", "scRNA_core_share_by_celltype.csv",
-      "scRNA_core_detection_by_celltype.csv", "scRNA_cnv_scores.csv", "scRNA_cnv_validation_summary.csv", "scRNA_cnv_by_celltype.csv", "scRNA_cnv_core_validation.csv"],
+      "scRNA_core_detection_by_celltype.csv", "scRNA_cnv_scores.csv", "scRNA_cnv_validation_summary.csv", "scRNA_cnv_by_celltype.csv", "scRNA_cnv_core_validation.csv", "scRNA_ferroptosis_noncore_sensitivity.csv"],
      "GSE84465 cell-type summary, core-gene expression and detection fractions by cell type, and inferCNV CNV-burden validation."),
     ("S8_Immune_ssGSEA_checkpoints", "Table S8", "Immune infiltration (ssGSEA) and checkpoint comparisons",
      ["immune_diff.csv", "immune_diff_adjusted.csv", "immune_checkpoints.csv", "immune_scores.csv"],
