@@ -16,13 +16,13 @@ forbidden = [
     "four independent cohorts", "four external cohorts", "four independent external",
     "0.858", "220 (138)", "401 (209)", "GSE16011 (GPL570)",
     "GSE16011 was not used", "Back-up cohort (not used)", "Not analysed",
-    "excluded from main validation", "OS not available in GEO metadata",
+    "excluded from main validation", "OS not available in GEO metadata", "KIF20A, TIMP1, CAPG and STEAP3 protein", "standardized with TCGA training parameters", "standardised with TCGA training parameters", "age, sex and grade HR 1.47", "95 drugs more sensitive and 103 drugs more resistant",
 ]
 required = {
     "论文完整投稿稿.docx": [
         "five independent cohorts", "GSE16011 (GPL8542)", "271 (238)", "0.707",
         "272", "0.854", "0.848", "0.850", "0.445", "0.486", "0.900",
-        "160 of 198", "numbers_manifest.csv", "DepMap", "CPTAC", "GSE236253",
+        "160 of 198", "72 were predicted to be more sensitive", "88 more resistant", "age and sex HR 1.47", "GLS2 protein abundances", "numbers_manifest.csv", "DepMap", "CPTAC", "GSE236253",
         "KIF20A was a dependency", "1.37", "0.014", "6,707",
     ],
     "论文Methods与Results草稿.docx": ["five independent", "GSE16011", "0.707", "272", "0.854", "DepMap", "CPTAC", "GSE236253", "2.17 Orthogonal", "3.9 Orthogonal"],
