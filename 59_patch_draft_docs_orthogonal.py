@@ -41,7 +41,7 @@ b17 = clone_after(h17, body, (
     "CRISPR dependency data for diffuse glioma cell lines were obtained from the DepMap 24Q4 release (Chronos gene-effect scores). "
     "For each gene, the fraction of glioma lines with a gene effect below -0.5 was computed; GPX4, FTH1 and TFRC served as ferroptosis-pathway reference genes. "
     "CPTAC GBM proteomic, mRNA and clinical data were obtained from cBioPortal (study gbm_cptac_2021); protein abundance, log2 mRNA (FPKM-UQ + 1), clinical covariates and overall survival were analysed in up to 122 tumours. "
-    "The six-gene mRNA score (same TCGA coefficients) and a four-protein proxy (KIF20A, TIMP1, CAPG and STEAP3 protein abundances, standardized with TCGA training parameters) were applied without refitting, and groups were compared by median split (log-rank test) and Cox regression per SD. "
+    "The six-gene mRNA score (same TCGA coefficients) and a four-protein proxy (KIF20A, TIMP1, CAPG and GLS2 protein abundances, standardized within the CPTAC cohort to zero mean and unit variance before applying the frozen TCGA coefficients; absolute risk was not compared across cohorts) were applied without refitting, and groups were compared by median split (log-rank test) and Cox regression per SD. "
     "mRNA-protein correlations were assessed by Spearman correlation. GSE236253 (RNA-seq of U87 cells treated with 10 uM erastin for 72 h versus control; n = 3 vs 3) was analysed with DESeq2 and compared with TCGA glioma-normal directions. "
     "These datasets assess dependency, protein-level concordance and acute perturbation response, respectively, and were not used for feature selection or model training."
 ))
@@ -54,7 +54,7 @@ p391 = clone_after(h39, body, (
 ))
 p392 = clone_after(p391, body, (
     "In CPTAC GBM, mRNA-protein correlations were strong for KIF20A (Spearman rho = 0.62, n = 90), TIMP1 (0.84, n = 99), CAPG (0.83, n = 99), STEAP3 (0.80, n = 99) and GLS2 (0.62, n = 99), but weak for GALNT14 (0.18, n = 27; Fig. 9B; Fig. S10B). "
-    "The six-gene mRNA risk score was associated with overall survival in 80 patients (HR per SD 1.37, 95% CI 1.07-1.77, P = 0.014; C-index 0.583; median-split log-rank P = 0.0043; adjusted for age, sex and grade HR 1.37, 95% CI 1.03-1.77, P = 0.028; median-split P = 0.059; Fig. 9C; Fig. S10C), whereas the four-protein proxy was not associated with survival (n = 87, HR 1.09, 95% CI 0.86-1.39, P = 0.48; median-split P = 0.36; Fig. S10D). "
+    "The six-gene mRNA risk score was associated with overall survival in 80 patients (HR per SD 1.37, 95% CI 1.07-1.77, P = 0.014; C-index 0.583; median-split log-rank P = 0.0043; adjusted for age and sex HR 1.47, 95% CI 1.09-1.97, P = 0.011; Fig. 9C). The five-gene score excluding HOTAIR was borderline (n = 96; HR 1.33, 95% CI 1.03-1.71, P = 0.028; median-split P = 0.059; Fig. S10C), whereas the four-protein proxy was not associated with survival (n = 87, HR 1.09, 95% CI 0.86-1.39, P = 0.48; median-split P = 0.36; Fig. S10D). "
     "Single-gene protein and mRNA associations were modest (Fig. 9F)."
 ))
 p393 = clone_after(p392, body, (
