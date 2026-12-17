@@ -2,7 +2,7 @@
 
 > 说明：本 README 为本地工作目录说明。在 GitHub 仓库（https://github.com/DrJz1314/glioma-ferroptosis-prognosis）中，所有脚本位于仓库根目录（等价于本地 `scripts/` 目录），不包含 `data/`、`results/` 与文档文件；审稿修订新增与更新的脚本见下方「2026-12-15 审稿修订交付摘要（v2）」。
 
-## 2026-12-16 当前唯一交付版本（投稿/审稿以这些文件为准）
+## 2026-12-17 当前唯一交付版本（投稿/审稿以这些文件为准）
 
 - 主稿：`论文完整投稿稿.docx`（含完整 Methods、Results、Discussion、Declarations、References、Figure legends、Tables 1–3、Supplementary legends）
 - 方法/结果草稿：`论文Methods与Results草稿.docx`
