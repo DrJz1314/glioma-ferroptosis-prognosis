@@ -19,6 +19,7 @@
 - 新增 DepMap 24Q4、CPTAC GBM（cBioPortal `gbm_cptac_2021`）与 GSE236253（U87 erastin 72 h）三项正交验证，写入主稿 Results 3.9、Methods 2.17、Discussion 与 Fig. 9 / Fig. S10。
 - 关键结果：KIF20A 在 72 个弥漫性胶质瘤细胞系中 62.5% 为依赖（Chronos < −0.5），STEAP3/GLS2 为 1.4%，其余核心基因为 0%；CPTAC 中 KIF20A/TIMP1/CAPG/STEAP3/GLS2 的 mRNA–蛋白 ρ=0.62–0.84（GALNT14 0.18）；六基因 mRNA 评分 n=80 HR/SD 1.37（95% CI 1.07–1.77，P=0.014，C=0.583，中位分组 log-rank P=0.0043），四蛋白代理 n=87 HR 1.09（P=0.48）；GSE236253 6,707 个基因 FDR<0.05（3,288 上调/3,419 下调），KIF20A log2FC −4.35、STEAP3 −1.13、CAPG −0.32、GLS2 −1.24、TIMP1 +0.64、HOTAIR +2.09（FDR 0.32）。
 - 新增/更新脚本：`scripts/53_*.R`、`54_*.R`、`55_depmap_cptac_figures.R`、`56_cptac_km_base.R`、`58_patch_main_manuscript_orthogonal.py`、`59_patch_draft_docs_orthogonal.py`；主图为 9 张矢量 PDF（Fig. 9 正交验证），补充图为 10 张（S1–S10），补充表为 S1–S27；`Supplementary_Tables_S1-S27.xlsx` 共 133 个 CSV 全部映射。
+- 2026-12-17 最终核对：同步 `scripts/61_fix_doc_consistency.py`、`scripts/62_update_title_abstract_refs.py`、`scripts/65_fix_immune_concordance.R` 及更新后的 28/32/49/50/58/59 脚本；修正 CPTAC 调整变量仅为 age+sex（adj HR 1.47，P=0.011）；统一正文格式与摘要/图注；一致性检查 **135/135 通过**。
 - 旧的 `Supplementary_Tables_S1-S24.xlsx`、`Main_Figures_1-8_vector.pdf`、`Supplementary_Figures_S1-S9_vector.pdf` 已移入 `results/archive/old_versions/`，不再作为当前版本。
 
 
