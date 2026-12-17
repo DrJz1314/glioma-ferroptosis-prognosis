@@ -17,17 +17,18 @@ forbidden = [
     "0.858", "220 (138)", "401 (209)", "GSE16011 (GPL570)",
     "GSE16011 was not used", "Back-up cohort (not used)", "Not analysed",
     "excluded from main validation", "OS not available in GEO metadata", "KIF20A, TIMP1, CAPG and STEAP3 protein", "standardized with TCGA training parameters", "standardised with TCGA training parameters", "age, sex and grade HR 1.47", "95 drugs more sensitive and 103 drugs more resistant",
+    "13,362", "complete selection", "intercept-only", "including core genes and 0.445",
 ]
 required = {
     "论文完整投稿稿.docx": [
         "five independent cohorts", "GSE16011 (GPL8542)", "271 (238)", "0.707",
         "272", "0.854", "0.848", "0.850", "0.445", "0.486", "0.900",
         "160 of 198", "72 were predicted to be more sensitive", "88 more resistant", "age and sex HR 1.47", "GLS2 protein abundances", "numbers_manifest.csv", "DepMap", "CPTAC", "GSE236253",
-        "KIF20A was a dependency", "1.37", "0.014", "6,707",
+        "KIF20A was a dependency", "1.37", "0.014", "6,707", "23,520", "4.81", "0.263", "0.703",
     ],
-    "论文Methods与Results草稿.docx": ["five independent", "GSE16011", "0.707", "272", "0.854", "DepMap", "CPTAC", "GSE236253", "2.17 Orthogonal", "3.9 Orthogonal"],
+    "论文Methods与Results草稿.docx": ["five independent", "GSE16011", "0.707", "272", "0.854", "DepMap", "CPTAC", "GSE236253", "2.17 Orthogonal", "3.9 Orthogonal", "23,520", "pseudobulk"],
     "论文Introduction与Discussion草稿.docx": ["GSE16011", "DepMap", "CPTAC", "GSE236253"],
-    "README.md": ["numbers_manifest.csv", "271", "272", "0.707", "50_check_numbers_consistency.py", "133 个来源 CSV", "S1-S27", "Fig9_Orthogonal_validation", "S1–S10"],
+    "README.md": ["numbers_manifest.csv", "271", "272", "0.707", "50_check_numbers_consistency.py", "136 个来源 CSV", "S1-S27", "Fig9_Orthogonal_validation", "S1–S10"],
 }
 docs = {
     "论文完整投稿稿.docx": ROOT / "论文完整投稿稿.docx",

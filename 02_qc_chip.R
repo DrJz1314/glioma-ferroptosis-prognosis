@@ -82,8 +82,9 @@ say("基因级矩阵：", nrow(e2), " 基因 × ", ncol(e2), " 样本 → data/p
 # ---------- 4. 质量检查图 ----------
 # 4.1 箱线图：每个样本的中位数应大致齐平
 png("results/figures/QC_GSE4290_boxplot.png", width = 1600, height = 800, res = 150)
-boxplot(e2, outline = FALSE, las = 2, cex.axis = 0.4,
-        main = "GSE4290 表达分布（每列为一个样本）", ylab = "log2 表达值")
+boxplot(e2, outline = FALSE, las = 2, cex.axis = 0.4, xaxt = "n",
+        main = "GSE4290 expression distribution (n = 180)", ylab = "log2 expression",
+        xlab = "Samples (ordered by array; individual labels omitted)")
 dev.off()
 
 # 4.2 PCA：肿瘤与正常应分成两簇

@@ -181,6 +181,23 @@ add("drug_more_resistant", int((drug.delta > 0).sum()), "103", "drugs", source="
 add("drug_BH_sig_more_sensitive", int(((drug.P_adj < 0.05) & (drug.delta < 0)).sum()), "72", "drugs", source="drug_risk_diff.csv", generated_by="scripts/16_drug.R", notes="among the 160 BH-significant drugs")
 add("drug_BH_sig_more_resistant", int(((drug.P_adj < 0.05) & (drug.delta > 0)).sum()), "88", "drugs", source="drug_risk_diff.csv", generated_by="scripts/16_drug.R", notes="among the 160 BH-significant drugs")
 
+# Proliferation comparator and GSE131928 patient-level pseudobulk
+pc = df("proliferation_comparator.csv")
+for _, r in pc.iterrows():
+    tag = "prolif_" + str(r.cohort)
+    add(f"{tag}_cindex_risk", float(r.cindex_risk), f"{float(r.cindex_risk):.3f}", "C-index", n=int(r.n), source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+    add(f"{tag}_cindex_prolif", float(r.cindex_prolif), f"{float(r.cindex_prolif):.3f}", "C-index", n=int(r.n), source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+    add(f"{tag}_cindex_MKI67", float(r.cindex_MKI67), f"{float(r.cindex_MKI67):.3f}", "C-index", n=int(r.n), source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+    add(f"{tag}_HR_risk_adj", float(r.HR_risk_adj), f"{float(r.HR_risk_adj):.2f}", "HR per SD", n=int(r.n), source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+    add(f"{tag}_HR_prolif_adj", float(r.HR_prolif_adj), f"{float(r.HR_prolif_adj):.2f}", "HR per SD", n=int(r.n), source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+    add(f"{tag}_rho_risk_prolif", float(r.rho_risk_prolif), f"{float(r.rho_risk_prolif):.3f}", "Spearman rho", source="proliferation_comparator.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+pb = df("GSE131928_patient_pseudobulk_summary.csv").iloc[0]
+add("neftel_pseudobulk_n", int(pb.n_patients), str(int(pb.n_patients)), "patients", n=int(pb.n_patients), source="GSE131928_patient_pseudobulk_summary.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+add("neftel_pseudobulk_rho_excl", float(pb.rho_excl_core), f"{float(pb.rho_excl_core):.3f}", "Spearman rho", source="GSE131928_patient_pseudobulk_summary.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+add("neftel_pseudobulk_P_excl", float(pb.P_excl_core), f"{float(pb.P_excl_core):.3f}", "P value", source="GSE131928_patient_pseudobulk_summary.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+add("neftel_pseudobulk_rho_incl", float(pb.rho_incl_core), f"{float(pb.rho_incl_core):.3f}", "Spearman rho", source="GSE131928_patient_pseudobulk_summary.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+add("neftel_pseudobulk_P_incl", float(pb.P_incl_core), f"{float(pb.P_incl_core):.3f}", "P value", source="GSE131928_patient_pseudobulk_summary.csv", generated_by="scripts/69_proliferation_pseudobulk.R")
+
 out = pd.DataFrame(rows).sort_values(["key"]).reset_index(drop=True)
 out.to_csv(T / "numbers_manifest.csv", index=False)
 print(f"written {T / 'numbers_manifest.csv'}: {len(out)} rows")
