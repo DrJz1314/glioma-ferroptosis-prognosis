@@ -76,7 +76,7 @@ p <- ggplot(mv, aes(x = HR, y = bootstrap, colour = factor(n_methods))) +
   geom_point(size = 2.2, alpha = .85) +
   geom_text(data = sel, aes(label = gene), size = 2.7, vjust = -0.8, colour = "grey10", show.legend = FALSE) +
   scale_x_log10() + scale_colour_manual(values = c("1" = "grey65", "2" = "#7FB3D5", "3" = "#2E86C1", "4" = "#C0392B"), name = "Algorithms selecting") +
-  labs(x = "Univariate Cox HR (log scale)", y = "Bootstrap selection frequency",
+  labs(x = "Univariate Cox HR (log scale)", y = "Selection frequency (subsampling)",
        title = "Stability vs effect size for candidate genes") +
   theme_bw(base_size = 11) + theme(panel.grid.minor = element_blank())
 pdf(file.path(OUT, "Supp_ML_HR_vs_bootstrap.pdf"), width = 7.2, height = 5.4, useDingbats = FALSE)

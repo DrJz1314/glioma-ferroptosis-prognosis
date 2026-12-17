@@ -151,7 +151,7 @@ p2 <- ggplot(imp_xgb[1:min(20, nrow(imp_xgb)), ], aes(x = reorder(gene, Gain), y
 p3 <- ggplot(head(freq_df, 25), aes(x = reorder(gene, freq), y = freq)) +
   geom_col(fill = ifelse(head(freq_df, 25)$freq >= 0.6, "#27AE60", "grey70")) +
   geom_hline(yintercept = 0.6, linetype = "dashed") +
-  coord_flip() + labs(x = NULL, y = "Selection frequency", title = "LASSO stability (100 bootstraps)") +
+  coord_flip() + labs(x = NULL, y = "Selection frequency", title = "LASSO stability (100 subsampling iterations)") +
   theme_bw(base_size = 11)
 png("results/figures/ML_importance.png", width = 1900, height = 900, res = 150)
 gridExtra::grid.arrange(p1, p2, ncol = 2); dev.off()

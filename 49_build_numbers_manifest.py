@@ -132,8 +132,8 @@ for _, r in cal.iterrows():
     key = "cal_" + str(r.cohort).replace(" ", "_")
     add(f"{key}_oe_{int(r.time_mon)}m", float(r.OE_ratio), f"{float(r.OE_ratio):.2f}", "O/E", n=int(r.n), events=int(r.events),
         source="external_calibration_summary.csv", generated_by="scripts/12b_external_calibration.R")
-    if pd.notna(r.calibration_slope) and key not in slope_done:
-        add(f"{key}_slope", float(r.calibration_slope), f"{float(r.calibration_slope):.2f}", "calibration slope", source="external_calibration_summary.csv", generated_by="scripts/12b_external_calibration.R")
+    if pd.notna(r.cox_coefficient_lnHR_per_SD) and key not in slope_done:
+        add(f"{key}_cox_coefficient_lnHR_per_SD", float(r.cox_coefficient_lnHR_per_SD), f"{float(r.cox_coefficient_lnHR_per_SD):.2f}", "Cox coefficient (ln HR per SD)", source="external_calibration_summary.csv", generated_by="scripts/12b_external_calibration.R")
         slope_done.add(key)
 
 # Incremental value & FerrDb benchmark

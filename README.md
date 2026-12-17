@@ -22,6 +22,7 @@
 - 2026-12-17 最终核对（修订版 2.3，P0/P1 修回）：工作流 Fig1A 已更新（153 例 WGCNA、CGGA 222/404、六 GEO、五外部队列、增殖比较与正交验证）；Fig1A/S1A 已重拼；GSE4290 基因数统一为 23,520；增殖 comparator 与 GSE131928 患者级 pseudobulk 已写入摘要/方法/结果/讨论，并补齐 Table S4/S18 映射（136 CSV）；一致性检查 157/157 通过。
 - 2026-12-17 最终核对：在增殖比较（TCGA risk C 0.857 vs proliferation 0.703 vs MKI67 0.681；mutually adjusted risk HR 4.81，proliferation HR 0.98 P=0.85）与 GSE131928 患者级 pseudobulk（27 例，rho 0.263，P=0.185）补充后重建 Excel/manifest；`GSE4290` 基因数统一为 23,520。
 - 2026-12-17 最终核对：同步 `scripts/61_fix_doc_consistency.py`、`scripts/62_update_title_abstract_refs.py`、`scripts/65_fix_immune_concordance.R` 及更新后的 28/32/49/50/58/59 脚本；修正 CPTAC 调整变量仅为 age+sex（adj HR 1.47，P=0.011）；统一正文格式与摘要/图注；一致性检查 **157/157 通过**。
+- 2026-12-17 第三轮审稿六项修正：Table 2 脚注更正为 HOTAIR 仅缺失于 CGGA、GPL96 与 GPL8542（GSE83300 用六基因模型）；Table S1 provenance 补 GSE16011/DepMap/CPTAC/GSE236253，Fig2 改 153 例；Fig3D 标题与全文措辞改为 100 次 subsampling（非 bootstrap）；`12b_external_calibration.R` 的输出列改名 `cox_coefficient_lnHR_per_SD`（manifests/报告同步）；GSE4290 基因数统一 23,520；讨论中的 0.78–1.24→1.02–1.24、1.52→1.51、0.73→0.74 已核对；新增 `scripts/75_fix_manuscript_round3.py`、`scripts/76_fix_fig3d.R`。一致性检查仍 **157/157 通过**，Excel 136/136 映射。
 - 旧的 `Supplementary_Tables_S1-S24.xlsx`、`Main_Figures_1-8_vector.pdf`、`Supplementary_Figures_S1-S9_vector.pdf` 已移入 `results/archive/old_versions/`，不再作为当前版本。
 
 

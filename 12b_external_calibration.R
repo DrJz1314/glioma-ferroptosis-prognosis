@@ -85,8 +85,8 @@ for (nm in names(cohorts)) {
       obs_overall_event = 1 - obs_overall, OE_ratio = (1 - obs_overall) / exp_overall,
       pred_event_recal = exp_overall_recal,
       OE_ratio_recal = (1 - obs_overall) / exp_overall_recal,
-      calibration_slope = as.numeric(slope),
-      calibration_slope_lower = slope_ci[1], calibration_slope_upper = slope_ci[2],
+      cox_coefficient_lnHR_per_SD = as.numeric(slope),
+      cox_coefficient_lnHR_per_SD_lower = slope_ci[1], cox_coefficient_lnHR_per_SD_upper = slope_ci[2],
       cindex = as.numeric(summary(coxph(Surv(OS_mon, status) ~ risk, data = d))$concordance[1]),
       stringsAsFactors = FALSE
     )
