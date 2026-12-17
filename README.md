@@ -10,7 +10,7 @@
 - 补充表：`Supplementary_Tables_S1-S27.xlsx`（133 个来源 CSV 全部映射，含 Contents）
 - 主图（矢量 PDF，9 张）：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` … `Fig9_Orthogonal_validation.pdf`，合并版 `Main_Figures_1-9_vector.pdf`
 - 补充图（矢量 PDF，10 张）：`results/figures_supp_vector/Supplementary_Figures_S1-S10_vector.pdf`
-- 数字唯一来源：`results/tables/numbers_manifest.csv`；一致性检查：`scripts/50_check_numbers_consistency.py` → `results/tables/numbers_consistency_report.csv`（当前 111/111 通过）
+- 数字唯一来源：`results/tables/numbers_manifest.csv`；一致性检查：`scripts/50_check_numbers_consistency.py` → `results/tables/numbers_consistency_report.csv`（当前 135/135 通过）
 - GSE16011 真实临床来源：`data/raw/GSE16011_supp_tables.pdf`（Gravendeel et al., Cancer Research 2009 补充表）；GEO 仅用于表达矩阵/平台信息
 - 第一份报告、第二版完整报告、旧版分析方案属于历史过程文件，部分早期统计值（如旧 bootstrap 校准值、旧四队列表）不代表当前投稿数字，请勿直接引用；一切以本清单和 `numbers_manifest.csv` 为准。
 
@@ -298,7 +298,7 @@
 
 训练集 GDSC2：17419 基因 × 805 细胞系 × 198 种药（ln IC50），ridge 回归逐药建模，投到 TCGA 658 例。
 
-- **160/198 种药的预测 IC50 在高低风险组间有差异（BH P<0.05）**；其中 95 种"高风险更敏感"、103 种"高风险更耐药"
+- **160/198 种药的预测 IC50 在高低风险组间有差异（BH P<0.05）**；其中 72 种"高风险更敏感"、88 种"高风险更耐药"（全 198 种药的方向计数为 95/103）
 - **阴性对照成立**：Temozolomide 组间几乎无差异（Δ=0.003，P_adj=0.51）——说明预测不是"全都显著"
 
 **高风险更敏感（Δ 为负，候选用药方向）**
