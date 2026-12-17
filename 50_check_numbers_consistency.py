@@ -22,11 +22,12 @@ required = {
     "论文完整投稿稿.docx": [
         "five independent cohorts", "GSE16011 (GPL8542)", "271 (238)", "0.707",
         "272", "0.854", "0.848", "0.850", "0.445", "0.486", "0.900",
-        "160 of 198", "numbers_manifest.csv",
+        "160 of 198", "numbers_manifest.csv", "DepMap", "CPTAC", "GSE236253",
+        "KIF20A was a dependency", "1.37", "0.014", "6,707",
     ],
-    "论文Methods与Results草稿.docx": ["five independent", "GSE16011", "0.707", "272", "0.854"],
-    "论文Introduction与Discussion草稿.docx": ["GSE16011"],
-    "README.md": ["numbers_manifest.csv", "271", "272", "0.707", "50_check_numbers_consistency.py"],
+    "论文Methods与Results草稿.docx": ["five independent", "GSE16011", "0.707", "272", "0.854", "DepMap", "CPTAC", "GSE236253", "2.17 Orthogonal", "3.9 Orthogonal"],
+    "论文Introduction与Discussion草稿.docx": ["GSE16011", "DepMap", "CPTAC", "GSE236253"],
+    "README.md": ["numbers_manifest.csv", "271", "272", "0.707", "50_check_numbers_consistency.py", "133 个来源 CSV", "S1-S27", "Fig9_Orthogonal_validation", "S1–S10"],
 }
 docs = {
     "论文完整投稿稿.docx": ROOT / "论文完整投稿稿.docx",
@@ -62,15 +63,15 @@ for name, txt in texts.items():
         add(name, f"required:{pat}", pat in txt, "" if pat in txt else "required value/phrase missing")
 
 # Excel checks
-xlsx = ROOT / "Supplementary_Tables_S1-S24.xlsx"
+xlsx = ROOT / "Supplementary_Tables_S1-S27.xlsx"
 if xlsx.exists():
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     names = wb.sheetnames
-    expected_sheets = ["Contents", "S1_QC_probe_annotation", "S6_Clinical_independence", "S7_Single_cell_annotation", "S24_Nested_CV"]
-    add(xlsx.name, "sheet_count_25", len(names) == 25, f"{len(names)} sheets")
+    expected_sheets = ["Contents", "S1_QC_probe_annotation", "S6_Clinical_independence", "S7_Single_cell_annotation", "S24_Nested_CV", "S25_DepMap_dependency", "S26_CPTAC_validation", "S27_GSE236253_erastin"]
+    add(xlsx.name, "sheet_count_28", len(names) == 28, f"{len(names)} sheets")
     for s in expected_sheets:
         add(xlsx.name, f"sheet_exists:{s}", s in names, "")
-    found_16011 = False; found_zero = False; found_manifest = False
+    found_16011 = False; found_zero = False; found_manifest = False; found_cptac = False; found_depmap = False; found_gse = False
     for sn in names:
         ws = wb[sn]
         for i, row in enumerate(ws.iter_rows(values_only=True)):
@@ -80,9 +81,15 @@ if xlsx.exists():
                 if "GSE16011" in sv: found_16011 = True
                 if "zero_sensitivity" in sv or "zero-time" in sv: found_zero = True
                 if "numbers_manifest" in sv: found_manifest = True
+                if "CPTAC" in sv: found_cptac = True
+                if "DepMap" in sv: found_depmap = True
+                if "GSE236253" in sv: found_gse = True
     add(xlsx.name, "contains:GSE16011", found_16011, "")
     add(xlsx.name, "contains:zero_sensitivity", found_zero, "")
     add(xlsx.name, "contains:numbers_manifest", found_manifest, "")
+    add(xlsx.name, "contains:CPTAC", found_cptac, "")
+    add(xlsx.name, "contains:DepMap", found_depmap, "")
+    add(xlsx.name, "contains:GSE236253", found_gse, "")
     wb.close()
 else:
     add(xlsx.name, "exists", False, str(xlsx))

@@ -1,4 +1,4 @@
-# 把 results/tables 下的全部 CSV 整合进一个 Excel 工作簿：说明 sheet + Table S1–S24（每表一个 sheet，多文件分段）
+# 把 results/tables 下的全部 CSV 整合进一个 Excel 工作簿：说明 sheet + Table S1–S27（每表一个 sheet，多文件分段）
 import os, math
 from pathlib import Path
 import pandas as pd
@@ -8,7 +8,7 @@ from openpyxl.cell.cell import Cell
 
 ROOT = Path(".")
 TDIR = ROOT / "results" / "tables"
-OUT = ROOT / "Supplementary_Tables_S1-S24.xlsx"
+OUT = ROOT / "Supplementary_Tables_S1-S27.xlsx"
 
 TABLES = [
     ("S1_QC_probe_annotation", "Table S1", "Data sources, sample composition, quality control and probe annotation metrics for each dataset",
@@ -87,6 +87,15 @@ TABLES = [
     ("S24_Nested_CV", "Table S24", "Nested cross-validation of the selection and modelling pipeline (5-fold × 10 repeats; 10-fold × 10-repeat sensitivity analysis)",
      ["audit_nested_cv_summary.csv", "audit_nested_cv_folds.csv", "audit_nested_cv_selection_freq.csv", "audit_nested_cv_10fold_summary.csv", "audit_nested_cv_10fold_folds.csv"],
      "Outer-fold performance summaries for both schemes, outer-fold results and feature-selection frequencies."),
+    ("S25_DepMap_dependency", "Table S25", "DepMap 24Q4 CRISPR dependency in diffuse glioma lines: core genes and ferroptosis-pathway genes",
+     ["depmap_core_dependency_summary.csv", "depmap_diffuse_glioma_gene_effect.csv", "depmap_core_codependency_top20.csv", "depmap_core_codependency_top25.csv"],
+     "CRISPR dependency fractions, median gene effects, per-line gene effects and co-dependency results in diffuse glioma lines."),
+    ("S26_CPTAC_validation", "Table S26", "CPTAC GBM orthogonal validation: mRNA-protein correlations and survival associations",
+     ["cptac_genes_protein_mrna_correlation.csv", "cptac_genes_survival_univariable.csv", "cptac_risk_score_validation.csv", "cptac_risk_scores.csv"],
+     "CPTAC GBM mRNA-protein correlations, single-gene survival associations, risk-score validation and per-patient scores."),
+    ("S27_GSE236253_erastin", "Table S27", "GSE236253 erastin-treated U87 cells: core-gene and ferroptosis-marker differential expression results",
+     ["GSE236253_U87_erastin_core_genes.csv", "GSE236253_U87_erastin_ferroptosis_markers.csv", "GSE236253_U87_erastin_DESeq2.csv"],
+     "DESeq2 results for core genes, ferroptosis markers and the full transcriptome after erastin 10 uM for 72 h."),
 ]
 
 DATA_SOURCES = [
@@ -159,6 +168,15 @@ DATA_SOURCES = [
     ("PanCancer Atlas 2018", "TCGA PanCancer Atlas", "cBioPortal (LGG and GBM clinical data)", "Clinical annotation",
      "633 patients with molecular subtype calls (617 matched to the 658-patient training set)", "IDH and 1p/19q status in TCGA",
      "Table 3; Tables S13; Figs. S5D, S5G", "MGMT promoter methylation not available in this annotation."),
+    ("DepMap 24Q4", "DepMap 24Q4", "DepMap (Chronos gene effect, public release)", "CRISPR-Cas9 dependency",
+     "72 diffuse glioma cell lines; 1,178 pan-cancer lines for reference", "Orthogonal dependency validation", "Table S25; Figs. 9A, S10A",
+     "Gene effect < -0.5 used as dependency threshold; HOTAIR not measured."),
+    ("CPTAC GBM", "gbm_cptac_2021", "cBioPortal", "Proteomics and RNA-seq",
+     "122 GBM tumours; 99 with paired mRNA and protein; 80 with survival and six-gene score", "Orthogonal proteomic validation",
+     "Table S26; Figs. 9B,C,F, S10B-D", "No refitting; median-split and continuous score validation."),
+    ("GSE236253", "GSE236253", "GEO", "RNA-seq",
+     "U87 glioblastoma cells; erastin 10 uM for 72 h vs control, n = 3 vs 3", "Orthogonal perturbation validation",
+     "Table S27; Figs. 9D,E", "DESeq2 analysis; log2 fold changes compared with TCGA glioma-normal directions."),
 ]
 
 FIG_PROV = [
@@ -179,8 +197,10 @@ FIG_PROV = [
      "GSE84465, GSE131928, CellChatDB.human, FerrDb", "scripts/15_scRNA.R; 15b_scRNA_malignant.R; 21a_fetch_neftel_scp.py; 21_scRNA_neftel.R; 23_cellchat.R; 23b_cellchat_posthoc.R; 24_cellchat_ferro_group.R; 24b_cellchat_ferro_posthoc.R"),
     ("Fig. 8", "Drug sensitivity and perturbation response",
      "GDSC2, TCGA, GSE243848, GSE273549, GSE274090", "scripts/16_drug.R; 17_perturb.R; 22/22b; 40_replot_panels.R; 31_lasso_vector.R"),
-    ("Supplementary Figs. S1-S9", "Grouped supplementary panels",
-     "Same datasets as main figures", "scripts/26_vector_wrapper.R; 26_extra_vector_panels.R; 28_supp_panels.R; 40_replot_panels.R; 30_supp_vector_titles.R; 29_assemble_supp_figures.py"),
+    ("Fig. 9", "Orthogonal validation in DepMap, CPTAC and GSE236253",
+     "DepMap 24Q4, CPTAC GBM, GSE236253", "scripts/55_depmap_cptac_figures.R; 56_cptac_km_base.R; 27_compose_vector_figures.py"),
+    ("Supplementary Figs. S1-S10", "Grouped supplementary panels",
+     "Same datasets as main figures plus DepMap/CPTAC details", "scripts/26_vector_wrapper.R; 26_extra_vector_panels.R; 28_supp_panels.R; 40_replot_panels.R; 30_supp_vector_titles.R; 29_assemble_supp_figures.py"),
 ]
 
 all_mapped = []
@@ -213,16 +233,16 @@ ws_active = wb.active
 ws_active.title = "Contents"
 # -------- Contents sheet --------
 mapping = {f: (sheet, lab, title) for sheet, lab, title, files, _ in TABLES for f in files}
-ws_active.append(styled_row(["Supplementary Tables S1–S24 (Glioma Ferroptosis Study)"], font=TITLE_FONT))
+ws_active.append(styled_row(["Supplementary Tables S1–S27 (Glioma Ferroptosis Study)"], font=TITLE_FONT))
 ws_active.merge_cells(start_row=1, start_column=1, end_row=1, end_column=5)
 ws_active.append([])
 notes = [
-    "This workbook compiles all Supplementary Tables S1–S24 for the manuscript. Each numbered table has one worksheet; where a worksheet combines several source CSV files, sections are separated by a source-file header.",
+    "This workbook compiles all Supplementary Tables S1–S27 for the manuscript. Each numbered table has one worksheet; where a worksheet combines several source CSV files, sections are separated by a source-file header.",
     "All values are identical to the analysis outputs in results/tables/ and were generated by the scripts listed in the Methods and in the Table S1 data-source section.",
     "Table S1 also provides the data sources and the provenance of each main and supplementary figure (which dataset and source files underlie each panel).",
-    "Main Tables 1–3 (model coefficients, external validation and clinical/molecular independence) are provided in the manuscript text; Supplementary Tables S1–S24 contain the complete underlying and supporting results.",
+    "Main Tables 1–3 (model coefficients, external validation and clinical/molecular independence) are provided in the manuscript text; Supplementary Tables S1–S27 contain the complete underlying and supporting results.",
     "Abbreviations: logFC, log2 fold change; adj.P.Val / P_adj, Benjamini–Hochberg-adjusted P value; HR, hazard ratio; CI, confidence interval; AUC, area under the ROC curve; O/E, observed-to-expected ratio; RMST, restricted mean survival time; DCA, decision curve analysis.",
-    "Figure files: main Figures 1–8 and Supplementary Figures S1–S9 are provided as vector PDFs in results/figures_main_vector/ and results/figures_supp_vector/; individual panel PDFs are in results/figures_vector/.",
+    "Figure files: main Figures 1–9 and Supplementary Figures S1–S10 are provided as vector PDFs in results/figures_main_vector/ and results/figures_supp_vector/; individual panel PDFs are in results/figures_vector/.",
 ]
 for n in notes:
     ws_active.append(styled_row([n], wrap=True, size=9))

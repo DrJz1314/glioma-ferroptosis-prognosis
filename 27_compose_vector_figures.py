@@ -60,12 +60,20 @@ FIGS = {
         ["Drug_high_resistant", "Perturb_IFI16_axis"],
         ["Perturb_markers", "Perturb_core_heatmap"],
     ],
+    "Fig9_Orthogonal_validation": [
+        ["DepMap_glioma_dependency", "CPTAC_core_protein_mRNA_correlation"],
+        ["CPTAC_risk_KM_risk_mRNA6", "GSE236253_core_genes_logFC", "GSE236253_volcano"],
+        ["CPTAC_core_survival_forest"],
+    ],
 }
 
 labels = {L: PdfReader(str(VEC / "labels" / f"label_{L}.pdf")).pages[0] for L in "ABCDEFGH"}
 
 def panel_page(key):
-    return PdfReader(str(VEC / (key + ".pdf"))).pages[0]
+    p = VEC / (key + ".pdf")
+    if not p.exists():
+        p = Path("results/figures") / (key + ".pdf")
+    return PdfReader(str(p)).pages[0]
 
 def scale_size(p, s):
     return s * float(p.mediabox.width), s * float(p.mediabox.height)
@@ -110,7 +118,7 @@ def main():
     merged = PdfWriter()
     for name in FIGS:
         merged.add_page(PdfReader(str(OUT / f"{name}.pdf")).pages[0])
-    outm = OUT / "Main_Figures_1-8_vector.pdf"
+    outm = OUT / "Main_Figures_1-9_vector.pdf"
     with open(outm, "wb") as f:
         merged.write(f)
     print("merged saved ->", outm)

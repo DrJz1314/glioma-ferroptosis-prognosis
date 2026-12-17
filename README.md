@@ -7,12 +7,20 @@
 - 主稿：`论文完整投稿稿.docx`（含完整 Methods、Results、Discussion、Declarations、References、Figure legends、Tables 1–3、Supplementary legends）
 - 方法/结果草稿：`论文Methods与Results草稿.docx`
 - 引言/讨论草稿：`论文Introduction与Discussion草稿.docx`
-- 补充表：`Supplementary_Tables_S1-S24.xlsx`（122 个来源 CSV 全部映射，含 Contents）
-- 主图（矢量 PDF，8 张）：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` … `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-8_vector.pdf`
-- 补充图（矢量 PDF，9 张）：`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`
-- 数字唯一来源：`results/tables/numbers_manifest.csv`；一致性检查：`scripts/50_check_numbers_consistency.py` → `results/tables/numbers_consistency_report.csv`（当前 86/86 通过）
+- 补充表：`Supplementary_Tables_S1-S27.xlsx`（133 个来源 CSV 全部映射，含 Contents）
+- 主图（矢量 PDF，9 张）：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` … `Fig9_Orthogonal_validation.pdf`，合并版 `Main_Figures_1-9_vector.pdf`
+- 补充图（矢量 PDF，10 张）：`results/figures_supp_vector/Supplementary_Figures_S1-S10_vector.pdf`
+- 数字唯一来源：`results/tables/numbers_manifest.csv`；一致性检查：`scripts/50_check_numbers_consistency.py` → `results/tables/numbers_consistency_report.csv`（当前 111/111 通过）
 - GSE16011 真实临床来源：`data/raw/GSE16011_supp_tables.pdf`（Gravendeel et al., Cancer Research 2009 补充表）；GEO 仅用于表达矩阵/平台信息
 - 第一份报告、第二版完整报告、旧版分析方案属于历史过程文件，部分早期统计值（如旧 bootstrap 校准值、旧四队列表）不代表当前投稿数字，请勿直接引用；一切以本清单和 `numbers_manifest.csv` 为准。
+
+## 2026-12-17 正交验证与最终同步（v3）
+
+- 新增 DepMap 24Q4、CPTAC GBM（cBioPortal `gbm_cptac_2021`）与 GSE236253（U87 erastin 72 h）三项正交验证，写入主稿 Results 3.9、Methods 2.17、Discussion 与 Fig. 9 / Fig. S10。
+- 关键结果：KIF20A 在 72 个弥漫性胶质瘤细胞系中 62.5% 为依赖（Chronos < −0.5），STEAP3/GLS2 为 1.4%，其余核心基因为 0%；CPTAC 中 KIF20A/TIMP1/CAPG/STEAP3/GLS2 的 mRNA–蛋白 ρ=0.62–0.84（GALNT14 0.18）；六基因 mRNA 评分 n=80 HR/SD 1.37（95% CI 1.07–1.77，P=0.014，C=0.583，中位分组 log-rank P=0.0043），四蛋白代理 n=87 HR 1.09（P=0.48）；GSE236253 6,707 个基因 FDR<0.05（3,288 上调/3,419 下调），KIF20A log2FC −4.35、STEAP3 −1.13、CAPG −0.32、GLS2 −1.24、TIMP1 +0.64、HOTAIR +2.09（FDR 0.32）。
+- 新增/更新脚本：`scripts/53_*.R`、`54_*.R`、`55_depmap_cptac_figures.R`、`56_cptac_km_base.R`、`58_patch_main_manuscript_orthogonal.py`、`59_patch_draft_docs_orthogonal.py`；主图为 9 张矢量 PDF（Fig. 9 正交验证），补充图为 10 张（S1–S10），补充表为 S1–S27；`Supplementary_Tables_S1-S27.xlsx` 共 133 个 CSV 全部映射。
+- 旧的 `Supplementary_Tables_S1-S24.xlsx`、`Main_Figures_1-8_vector.pdf`、`Supplementary_Figures_S1-S9_vector.pdf` 已移入 `results/archive/old_versions/`，不再作为当前版本。
+
 
 一句话：**这里是全部工作文件的家。所有操作都在这个文件夹里进行，不要挪动里面的东西。**
 
@@ -31,7 +39,7 @@
 7. **WGCNA 模块命名**：按 GO-BP 富集命名为 Blue (ECM/angiogenic)、Brown (cell-cycle/mitosis)、Turquoise (neuronal/synaptic)、Grey (unassigned)，仍保留颜色为 WGCNA 任意标识；图、表、正文、Excel 与之前版本同步。
 8. **所有箱线图/小提琴图统一 P 值标注**：* P<0.05, ** P<0.01, *** P<0.001, ns；检验方法见 Methods 图注（ssGSEA 为校正年龄/性别/分级线性模型，MCP/xCell 为 BH 校正 Wilcoxon，药敏 BH Wilcoxon，扰动 BH paired t）。
 9. **新增脚本**：`scripts/42_gse16011_survival.py`、`scripts/42b_prep_gse16011.R`、`scripts/43_bootstrap_optimism.R`、`scripts/43b_nested_cv_10fold.R`、`scripts/44_scRNA_cnv_annotation.R`、`scripts/45_immune_purity_sensitivity.R`、`scripts/46_cnv_panel_vector.R`；更新 `scripts/40_replot_panels.R`、`scripts/41_wgcna_relabel.R`、`scripts/27_compose_vector_figures.py`、`scripts/29_assemble_supp_figures.py`、`scripts/32_build_excel.py`。
-10. **交付文件**：`论文完整投稿稿.docx`（审稿修订版，含完整 Methods/Results/Figure legends/Table 1–3，五队列验证）、`论文Methods与Results草稿.docx`、`论文Introduction与Discussion草稿.docx`、`Supplementary_Tables_S1-S24.xlsx`（122 个 CSV 全部映射，含 Contents/说明；其中 S1 含 `numbers_manifest.csv` 与 `numbers_consistency_report.csv`）、`results/figures_main_vector/Main_Figures_1-8_vector.pdf`、`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`、图件 PNG 预览在 `results/figures_main/` 与 `results/figures/`。
+10. **交付文件**：`论文完整投稿稿.docx`（审稿修订版，含完整 Methods/Results/Figure legends/Table 1–3，五队列验证）、`论文Methods与Results草稿.docx`、`论文Introduction与Discussion草稿.docx`、`Supplementary_Tables_S1-S27.xlsx`（133 个 CSV 全部映射，含 Contents/说明；其中 S1 含 `numbers_manifest.csv` 与 `numbers_consistency_report.csv`）、`results/figures_main_vector/Main_Figures_1-9_vector.pdf`、`results/figures_supp_vector/Supplementary_Figures_S1-S10_vector.pdf`、图件 PNG 预览在 `results/figures_main/` 与 `results/figures/`。
 
 > 当前 GSE16011 解析细节：`scripts/42_gse16011_survival.py` 从 `data/raw/GSE16011_supp_tables.pdf` 提取；该 PDF 文本层有重复字（如 "5555"、"619619"）与 "Ͳ" 连字符，已用解析修复/别名表处理（55/619/285）；最终以脚本生成的 `results/tables/GSE16011_clinical_analysis.csv` 为准（271 例，238 事件）。论文中署为 Gravendeel et al., Cancer Research 2009 补充表。
 
@@ -91,7 +99,7 @@
 | 33 | `scripts/25_assemble_main_figures.py` | 拼接早期 Fig1–Fig11 PNG 预览主图（Pillow，A–D 面板） | 20 秒 | ✅ 完成（`results/figures_main/`，保留追溯） |
 | 34 | `scripts/26_vector_wrapper.R` | 拦截 png/ggsave/pheatmap，将面板批量输出为矢量 PDF 到 results/figures_vector/ | 随批处理 | ✅ 完成（89 个面板 PDF + 8 个 label PDF） |
 | 35 | `scripts/26_extra_vector_panels.R` | 补充 workflow、LASSO、重要性、bootstrap、votes、药敏等矢量面板 | 约 3 分钟 | ✅ 完成 |
-| 36 | `scripts/27_compose_vector_figures.py` | 按 8 个 Results 将面板拼版为 Fig1–Fig8 矢量 PDF 及合并版 | 2 秒 | ✅ 完成（`results/figures_main_vector/`） |
+| 36 | `scripts/27_compose_vector_figures.py` | 按 8 个 Results 将面板拼版为 Fig1–Fig9 矢量 PDF 及合并版 | 2 秒 | ✅ 完成（`results/figures_main_vector/`） |
 | 37 | `scripts/10_ml_screen.R` / `12_validation.R` / `06_intersect.R` | 重跑修复中文标签/图例/拼版问题 | 约 15 分钟 | ✅ 完成（ML 图与 KM 标题为英文，Venn 标签不重叠） |
 | 38 | `scripts/40_replot_panels.R` | 重绘 WGCNA/免疫/药敏/扰动/单细胞面板：可读模块名 + 统一 P 值星号 | 1–2 分钟 | ✅ 完成（PNG + 矢量 PDF） |
 | 39 | `scripts/27_compose_vector_figures.py` / `scripts/29_assemble_supp_figures.py` | 自然尺寸统一缩放拼版（宽 960 pt） | 1–3 分钟 | ✅ 完成（主图 8 + 补充图 9 组） |
@@ -507,7 +515,7 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 
 ## 图表部署（主图 vs 补充，详见报告附录 C）
 
-当前版本（2026-12-15，投稿版）按 **8 个 Results 重组为 8 张矢量主图**：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` ～ `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-8_vector.pdf`；每张面板的独立矢量 PDF 在 `results/figures_vector/`（89 个面板 + labels），可直接在 Adobe Illustrator 中逐面板修改；PNG 预览在 `results/figures_main/`（8 张新预览 + 早期 11 张旧预览保留追溯）。拼版脚本 `scripts/27_compose_vector_figures.py`，矢量面板包装器 `scripts/26_vector_wrapper.R`，补充面板 `scripts/26_extra_vector_panels.R`。补充图编号已按 Results 逻辑重组为 9 张组图（Fig. S1–S9：S7 单细胞、S8 CellChat、S9 药靶与扰动）。资源统计：results/tables 122 个 CSV、results/figures 99 张 PNG。新增 `scripts/47_scRNA_noncore_sensitivity.R`：在 GSE84465 中排除 7 个核心基因后用 471 个 FerrDb 基因重算 FerroptosisNoncore 评分，恶性细胞 core score 与去核心评分的 Spearman rho=0.445（P=6.17e-74；含核心基因为 0.486），结果见 `results/tables/scRNA_ferroptosis_noncore_sensitivity.csv` 与 Table S7。**2026-12-15 排版修订（第二轮）**：不再强制 12 栏拉伸面板；每张图固定宽 960 pt，按面板自然尺寸统一缩放（同一张图内所有面板共用同一缩放系数，字号一致），行内居中、高度自适应。主图高度 760–1583 pt（宽高比 0.79–1.65），补充图高度 559–1367 pt（宽高比 0.58–1.42）；原 S7（11 面板）拆为 S7（单细胞 6 面板）/S8（CellChat 5 面板）并顺延为 S9。新增 `scripts/40_replot_panels.R`：WGCNA 模块按「颜色 + GO-BP 功能」写作 Blue (ECM/angiogenic) / Brown (cell-cycle/mitosis) / Turquoise (neuronal/synaptic) / Grey (unassigned)，并新增 `scripts/41_wgcna_relabel.R` 与 `results/tables/WGCNA_module_annotation.csv`、`WGCNA_module_GO_BP.csv` 记录命名依据；所有星号箱线图/小提琴图按「* P<0.05, ** P<0.01, *** P<0.001, ns」统一标注（检验与校正方法见 Methods/图注）。图号与面板顺序以《论文Methods与Results草稿》图注与《论文Introduction与Discussion草稿》3.4 节为准。
+当前版本（2026-12-15，投稿版）按 **9 个 Results 重组为 9 张矢量主图**：`results/figures_main_vector/Fig1_Discovery_and_DEG.pdf` ～ `Fig8_Drug_Perturbation.pdf`，合并版 `Main_Figures_1-9_vector.pdf`；每张面板的独立矢量 PDF 在 `results/figures_vector/`（全部面板 PDF + labels），可直接在 Adobe Illustrator 中逐面板修改；PNG 预览在 `results/figures_main/`（9 张新预览 + 早期 11 张旧预览保留追溯）。拼版脚本 `scripts/27_compose_vector_figures.py`，矢量面板包装器 `scripts/26_vector_wrapper.R`，补充面板 `scripts/26_extra_vector_panels.R`。补充图编号已按 Results 逻辑重组为 10 张组图（Fig. S1–S10：S7 单细胞、S8 CellChat、S9 药靶与扰动、S10 DepMap/CPTAC 细节）。资源统计：results/tables 133 个 CSV、results/figures 114 张 PNG。新增 `scripts/47_scRNA_noncore_sensitivity.R`：在 GSE84465 中排除 7 个核心基因后用 471 个 FerrDb 基因重算 FerroptosisNoncore 评分，恶性细胞 core score 与去核心评分的 Spearman rho=0.445（P=6.17e-74；含核心基因为 0.486），结果见 `results/tables/scRNA_ferroptosis_noncore_sensitivity.csv` 与 Table S7。**2026-12-15 排版修订（第二轮）**：不再强制 12 栏拉伸面板；每张图固定宽 960 pt，按面板自然尺寸统一缩放（同一张图内所有面板共用同一缩放系数，字号一致），行内居中、高度自适应。主图高度 760–1583 pt（宽高比 0.79–1.65），补充图高度 559–1367 pt（宽高比 0.58–1.42）；原 S7（11 面板）拆为 S7（单细胞 6 面板）/S8（CellChat 5 面板）并顺延为 S9。新增 `scripts/40_replot_panels.R`：WGCNA 模块按「颜色 + GO-BP 功能」写作 Blue (ECM/angiogenic) / Brown (cell-cycle/mitosis) / Turquoise (neuronal/synaptic) / Grey (unassigned)，并新增 `scripts/41_wgcna_relabel.R` 与 `results/tables/WGCNA_module_annotation.csv`、`WGCNA_module_GO_BP.csv` 记录命名依据；所有星号箱线图/小提琴图按「* P<0.05, ** P<0.01, *** P<0.001, ns」统一标注（检验与校正方法见 Methods/图注）。图号与面板顺序以《论文Methods与Results草稿》图注与《论文Introduction与Discussion草稿》3.4 节为准。
 
 **8 张主图与 Results 对应**：Fig1 发现队列与差异表达（流程/PCA/火山/top50/一致性/GO/KEGG）；Fig2 WGCNA；Fig3 候选与机器学习；Fig4 预后模型与 PH 敏感性；Fig5 外部验证/临床/分子独立性；Fig6 免疫微环境（ssGSEA/MCP-counter/xCell）；Fig7 单细胞定位与细胞通讯（GSE84465+Neftel+CellChat）；Fig8 药敏与扰动验证（oncoPredict+RSL3/放疗抵抗/IFI16 轴）。
 
@@ -515,23 +523,23 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 
 ## 补充图与补充表格（2026-12-15 重组，矢量 PDF + Excel 整合）
 
-按正文 Results 1–8 的逻辑，补充图由原始单图重组为 **9 张组图（Fig. S1–S9）**，全部为矢量 PDF：
+按正文 Results 1–8 的逻辑，补充图由原始单图重组为 **10 张组图（Fig. S1–S10）**，全部为矢量 PDF：
 
 - 单张组图：`results/figures_supp_vector/Figure_S1_*.pdf` ～ `Figure_S9_*.pdf`（每张一个标题 + A/B/C…面板）
-- 合并版：`results/figures_supp_vector/Supplementary_Figures_S1-S9_vector.pdf`（9 页）
+- 合并版：`results/figures_supp_vector/Supplementary_Figures_S1-S10_vector.pdf`（9 页）
 - 独立面板：`results/figures_vector/`（矢量 PDF）；PNG 预览在 `results/figures/`
 - 拼版脚本：`scripts/29_assemble_supp_figures.py`；新增诊断面板脚本 `scripts/28_supp_panels.R`；标题条 `scripts/30_supp_vector_titles.R`
 - 组图与面板对应：S1 质控与跨平台复制（A–D 共 4 面板）、S2 WGCNA 诊断（A–C，3）、S3 筛选诊断（A–C，3）、S4 模型诊断/增量价值/通路（A–G，7）、S5 扩展验证与分子亚型（A–I，9）、S6 免疫交叉验证（A–C，3）、S7 单细胞（A–F，6）、S8 细胞通讯 CellChat（A–E，5）、S9 药靶与扰动（A–D，4）
 
 补充表格整合为一份 Excel：
 
-- 文件：`Supplementary_Tables_S1-S24.xlsx`（约 29 MB）
-- 结构：`Contents` sheet（使用说明 + Table S1–S24 映射表）+ 24 个 Table sheet（`S1_…` ～ `S24_…`）
+- 文件：`Supplementary_Tables_S1-S27.xlsx`（约 30 MB）
+- 结构：`Contents` sheet（使用说明 + Table S1–S27 映射表）+ 27 个 Table sheet（`S1_…` ～ `S27_…`）
 - 正文主表：`论文Methods与Results草稿.docx` 第五节现给出 3 张已排序引用的三线主表（Table 1 六基因模型系数、Table 2 外部验证、Table 3 临床/分子校正独立性）；全文已引用 Table 1–3。
 - 补充表 S1 现含三块：A. 数据来源与样本构成（Data sources）、B. 主图/补充图溯源（Figure provenance）、C. GSE4290 探针注释；其余 S2–S21 不变；S22–S24 为三项审计结果（已发表签名 benchmark、WGCNA 循环性敏感性、nested CV）
-- 每个 sheet 内按来源 CSV 分段（灰色 `▍Source: 文件名 (n rows × k cols)` + 表头），整合了 `results/tables/` 下全部 **122 个 CSV**；未改动数字
+- 每个 sheet 内按来源 CSV 分段（灰色 `▍Source: 文件名 (n rows × k cols)` + 表头），整合了 `results/tables/` 下全部 **133 个 CSV**；未改动数字
 - 生成脚本：`scripts/32_build_excel.py`
-- Table S1–S24 标题与对应文件见 `Contents` sheet 的映射表
+- Table S1–S27 标题与对应文件见 `Contents` sheet 的映射表
 
 
 ## 审计补强（2026-12-15，回应设计缺陷与循环性/过拟合追问）
@@ -553,9 +561,9 @@ FerrDb 基因集整体只有轻微移动：平均 delta 0.048 vs 非 FerrDb 0.03
 **收敛后的口径**：模型定位仍为「泛胶质瘤（以 LGG 为主）的铁死亡相关预后分层工具」，不改写为机制驱动/GBM 专用；GSE273549 非独立、TIMP1/STEAP3 跨队列来源差异、CellChat 细胞水平伪重复、药靶稀疏等阴性/局限保持原样写入。
 
 ## 2026-12-15 补充：方法/结果中的审计章节与主表
-- Methods 草稿：Methods 2.16 + Results 3.16 已写入三项审计；Table 1–3 为三线主表并已正文引用；SUPP 图注 S1–S9 与补充表 S1–S24 已更新；当前 24 页。
+- Methods 草稿：Methods 2.16–2.17 + Results 3.16/3.9 已写入审计与正交验证；Table 1–3 为三线主表并已正文引用；SUPP 图注 S1–S10 与补充表 S1–S27 已更新。
 - Introduction/Discussion 草稿：Discussion 2–3 段与 6 段补入审计与选择稳定性说明；当前 14 页。
-- 第二版完整报告：7.4 节记录审计；附录 A/B/C 更新为 S1–S24 与 99 图/99 表；当前 64 页。
+- 第二版完整报告：7.4 节记录审计；附录 A/B/C 为早期版本记录（历史文件），当前投稿数字以主稿、Methods 草稿、README 与 numbers_manifest.csv 为准。
 
 ## 三项审计补强结果（2026-12-15）
 

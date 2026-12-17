@@ -58,10 +58,17 @@ SUPPS = {
         ["Perturb_RSL3_core", "Drug_target_enrichment_risk_up"],
         ["Drug_target_enrichment_candidates", "Drug_target_risk_alignment"],
     ]),
+    "S10_DepMap_CPTAC_details": ("S10", [
+        ["DepMap_glioma_gene_effect_violin", "CPTAC_protein_distribution"],
+        ["CPTAC_risk_KM_risk_mRNA5", "CPTAC_risk_KM_risk_protein4"],
+    ]),
 }
 
 def panel_page(key):
-    return PdfReader(str(VEC / (key + ".pdf"))).pages[0]
+    p = VEC / (key + ".pdf")
+    if not p.exists():
+        p = Path("results/figures") / (key + ".pdf")
+    return PdfReader(str(p)).pages[0]
 
 def scale_size(p, s):
     return s * float(p.mediabox.width), s * float(p.mediabox.height)
@@ -113,7 +120,7 @@ def main():
     merged = PdfWriter()
     for f in files:
         merged.add_page(PdfReader(str(f)).pages[0])
-    outm = OUT / "Supplementary_Figures_S1-S9_vector.pdf"
+    outm = OUT / "Supplementary_Figures_S1-S10_vector.pdf"
     with open(outm, "wb") as fh:
         merged.write(fh)
     print(f"merged saved -> {outm} ({len(merged.pages)} pages)")
